@@ -1,0 +1,951 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sigap ASN Bimbel SKD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: sticky navy header with gold rule, single 1120px column, flat bordered panels. Gold = primary action, navy = structure. */
+:root{
+  --bg:#f2f5f9; --surface:#ffffff; --ink:#0f1f33; --muted:#566879; --line:#d9e0e8;
+  --navy:#0b2a4a; --accent:#c8911a; --accent-ink:#231700; --soft:#e9eff6;
+  --good:#1b7a4b; --warn:#a85f0a; --bad:#b3261e;
+  --font-d:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --font-b:'Instrument Sans','Segoe UI',system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#08121f; --surface:#0f1f33; --ink:#e7eef7; --muted:#9db0c4; --line:#223650;
+    --accent:#e2ae3d; --accent-ink:#1d1300; --soft:#15283f; --good:#4cc38a; --warn:#e8a04a; --bad:#ff7b72; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#08121f; --surface:#0f1f33; --ink:#e7eef7; --muted:#9db0c4; --line:#223650;
+  --accent:#e2ae3d; --accent-ink:#1d1300; --soft:#15283f; --good:#4cc38a; --warn:#e8a04a; --bad:#ff7b72; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--font-b);-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-d);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(30px,5vw,50px);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(23px,3vw,32px);font-weight:700}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px;border-radius:6px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.muted{color:var(--muted)}
+.small{font-size:14px}
+.num{font-variant-numeric:tabular-nums}
+
+/* header */
+.top{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;border-bottom:3px solid var(--accent)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:62px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-d);font-weight:800;font-size:19px;text-decoration:none;white-space:nowrap}
+.brand .mk{width:32px;height:32px;border-radius:8px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-size:18px}
+.menu{display:flex;gap:2px;overflow-x:auto;flex:1;min-width:0;scrollbar-width:none}
+.menu::-webkit-scrollbar{display:none}
+.menu a{padding:8px 11px;border-radius:8px;text-decoration:none;color:#c9d8ea;font-size:14px;font-weight:600;white-space:nowrap}
+.menu a:hover{background:rgba(255,255,255,.1);color:#fff}
+.menu a.on{background:rgba(255,255,255,.16);color:#fff}
+.tools{display:flex;gap:8px;align-items:center}
+.ibtn{border:1px solid rgba(255,255,255,.25);background:transparent;color:#fff;border-radius:9px;height:36px;padding:0 12px;font-weight:600;font-size:14px;white-space:nowrap}
+.ibtn:hover{background:rgba(255,255,255,.12)}
+
+/* generic */
+main{padding:28px 0 56px;min-height:70vh}
+.sec{margin-top:44px}
+.sec>h2{margin-bottom:6px}
+.sec>.lead{color:var(--muted);margin-bottom:18px;max-width:62ch}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:20px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.g2,.g3,.g4{grid-template-columns:minmax(0,1fr)}}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.between{justify-content:space-between}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--navy);background:var(--navy);color:#fff;border-radius:10px;padding:10px 18px;font-weight:700;text-decoration:none;font-size:15px}
+:root[data-theme="dark"] .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .btn{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}}
+.btn:hover{filter:brightness(1.1)}
+.btn.gold{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{background:var(--soft)}
+.btn.sm{padding:6px 12px;font-size:14px;border-radius:8px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+.chip{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--soft);font-size:12.5px;font-weight:700;letter-spacing:.02em}
+.chip.gold{background:var(--accent);color:var(--accent-ink)}
+.chip.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.chip.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.chip.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:9px;padding:9px 12px;width:100%}
+label.f{display:grid;gap:5px;font-weight:600;font-size:14px}
+.bar{height:10px;border-radius:99px;background:var(--soft);overflow:hidden;position:relative}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:99px}
+.bar>b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink)}
+table{border-collapse:collapse;width:100%}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+th{font-size:12.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.scroll-x{overflow-x:auto}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{border:0;background:transparent;padding:8px 16px;font-weight:700;font-size:14px}
+.seg button.on{background:var(--navy);color:#fff}
+:root[data-theme="dark"] .seg button.on{background:var(--accent);color:var(--accent-ink)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .seg button.on{background:var(--accent);color:var(--accent-ink)}}
+.note{border-left:4px solid var(--accent);background:var(--soft);padding:12px 14px;border-radius:0 10px 10px 0;font-size:14.5px}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:18px 0 4px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{font-size:18px;color:var(--muted);margin:14px 0 22px;max-width:52ch}
+.skd td b{font-family:var(--font-d)}
+.stat{padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.stat .v{font-family:var(--font-d);font-size:30px;font-weight:800;line-height:1.1}
+.stat .l{font-size:13px;color:var(--muted);margin-top:4px}
+.fcard{display:flex;flex-direction:column;gap:8px;text-decoration:none;transition:border-color .15s,transform .15s}
+.fcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.fcard .ic{width:38px;height:38px;border-radius:10px;background:var(--soft);display:grid;place-items:center;font-weight:800;font-family:var(--font-d);color:var(--accent)}
+.price{display:flex;flex-direction:column;gap:12px}
+.price.hot{border:2px solid var(--accent)}
+.price .pr{font-family:var(--font-d);font-size:32px;font-weight:800}
+.price ul{margin:0;padding-left:18px;display:grid;gap:5px;font-size:14.5px}
+details.faq{border-bottom:1px solid var(--line);padding:12px 0}
+details.faq summary{font-weight:700;cursor:pointer}
+details.faq p{margin-top:8px;color:var(--muted)}
+
+/* exam */
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+@media(max-width:860px){.exam{grid-template-columns:minmax(0,1fr)}}
+.qmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qtext{font-size:18px;line-height:1.55;margin-bottom:16px;white-space:pre-line}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;text-align:left;align-items:flex-start;width:100%;border:1.5px solid var(--line);background:var(--surface);border-radius:11px;padding:12px 14px}
+.opt b{flex:none;width:28px;height:28px;border-radius:8px;background:var(--soft);display:grid;place-items:center;font-family:var(--font-d)}
+.opt:hover{border-color:var(--accent)}
+.opt.sel{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--surface))}
+.opt.sel b{background:var(--accent);color:var(--accent-ink)}
+.opt.ok{border-color:var(--good);background:color-mix(in srgb,var(--good) 12%,var(--surface))}
+.opt.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 10%,var(--surface))}
+.opt[disabled]{cursor:default}
+.qnav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600;font-size:14px}
+.chk input{width:auto}
+.side{position:sticky;top:80px;display:grid;gap:14px}
+@media(max-width:860px){.side{position:static}}
+.timer{font-family:var(--font-d);font-size:38px;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{color:var(--bad)}
+.ngrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px}
+.ngrid button{height:38px;border-radius:8px;border:1.5px solid var(--line);background:var(--surface);font-weight:700;font-size:13px;position:relative}
+.ngrid button.a{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme="dark"] .ngrid button.a{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .ngrid button.a{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}}
+.ngrid button.r{border-color:var(--warn);box-shadow:inset 0 -4px 0 var(--warn)}
+.ngrid button.c{outline:3px solid var(--accent);outline-offset:1px}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12.5px;color:var(--muted)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px;border:1.5px solid var(--line)}
+
+/* result */
+.rv{border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:grid;gap:10px}
+.rv.ok{border-left-color:var(--good)}.rv.bad{border-left-color:var(--bad)}.rv.empty{border-left-color:var(--muted)}.rv.part{border-left-color:var(--warn)}
+.ro{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.ro li{display:flex;gap:10px;padding:8px 10px;border-radius:8px;font-size:15px}
+.ro li.c{background:color-mix(in srgb,var(--good) 13%,transparent)}
+.ro li.w{background:color-mix(in srgb,var(--bad) 11%,transparent)}
+.ro li b{flex:none;width:22px}
+.ro li em{margin-left:auto;font-style:normal;font-weight:700;font-size:13px;white-space:nowrap}
+.ex{background:var(--soft);border-radius:10px;padding:10px 12px;font-size:14.5px}
+.big{font-family:var(--font-d);font-size:54px;font-weight:800;line-height:1}
+
+/* materi */
+.mat{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:860px){.mat{grid-template-columns:minmax(0,1fr)}}
+.mlist{display:grid;gap:4px}
+.mlist h4{margin:12px 0 4px;font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-family:var(--font-b)}
+.mlist button{display:flex;gap:8px;align-items:center;text-align:left;border:0;background:transparent;border-radius:8px;padding:8px 10px;font-weight:600;font-size:14.5px}
+.mlist button:hover{background:var(--soft)}
+.mlist button.on{background:var(--soft);box-shadow:inset 3px 0 0 var(--accent)}
+.tick{width:18px;height:18px;border-radius:5px;border:1.5px solid var(--line);flex:none;display:grid;place-items:center;font-size:12px;line-height:1}
+.tick.d{background:var(--good);border-color:var(--good);color:#fff}
+.prose ul{padding-left:20px;display:grid;gap:7px;margin:12px 0}
+.prose h3{margin-top:18px}
+
+/* flash */
+.flash{min-height:230px;display:grid;place-items:center;text-align:center;padding:28px;cursor:pointer;font-size:21px;font-family:var(--font-d);font-weight:700;border:2px dashed var(--line);border-radius:16px;background:var(--surface);white-space:pre-line}
+.flash.back{border-style:solid;border-color:var(--accent);font-family:var(--font-b);font-weight:600;font-size:19px}
+
+.badge{display:flex;gap:10px;align-items:center;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:14px}
+.badge.off{opacity:.45}
+.badge .bi{width:34px;height:34px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-weight:800;flex:none}
+.post{border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--surface);display:grid;gap:10px}
+.reply{border-left:3px solid var(--line);padding:4px 0 4px 12px;font-size:14.5px}
+svg text{fill:var(--muted);font-size:11px;font-family:var(--font-b)}
+.gl{stroke:var(--line)}.ln{stroke:var(--accent);fill:none;stroke-width:2.5}.dt{fill:var(--accent);stroke:var(--surface);stroke-width:2}.pgl{stroke:var(--good);stroke-dasharray:5 4;stroke-width:1.5}
+
+/* modal + toast */
+#modal{position:fixed;inset:0;background:rgba(5,12,22,.6);display:none;align-items:center;justify-content:center;z-index:60;padding:16px}
+#modal.on{display:flex}
+#modal .box{background:var(--surface);border-radius:16px;padding:24px;max-width:520px;width:100%;max-height:90vh;overflow:auto;display:grid;gap:14px;border:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:10px 18px;border-radius:10px;font-weight:600;z-index:70;display:none;max-width:90vw;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.on{display:block}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:14px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#beranda"><span class="mk" aria-hidden="true">S</span>Sigap ASN</a>
+    <nav class="menu" id="menu" aria-label="Menu utama"></nav>
+    <div class="tools">
+      <button class="ibtn" data-act="theme" id="themeBtn" aria-label="Ganti tema">Tema</button>
+      <button class="ibtn" data-act="profile" id="userBtn">Masuk</button>
+    </div>
+  </div>
+</header>
+<main><div class="wrap" id="app"></div></main>
+<footer><div class="wrap">Sigap ASN adalah situs latihan SKD CPNS. Soal latihan disusun orisinal untuk simulasi dan bukan soal ujian resmi. Data progres tersimpan di peramban Anda. Informasi resmi seleksi hanya di <a href="https://sscasn.bkn.go.id" rel="noopener">sscasn.bkn.go.id</a>.</div></footer>
+<div id="modal" role="dialog" aria-modal="true"><div class="box" id="modalBox"></div></div>
+<div id="toast" role="status"></div>
+
+<script>
+/* ============ util ============ */
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=v=>v.toLocaleString('id-ID');
+function rngOf(seed){let a=seed>>>0;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const ri=(r,a,b)=>a+Math.floor(r()*(b-a+1));
+const pick=(r,arr)=>arr[Math.floor(r()*arr.length)];
+function shuf(arr,r=Math.random){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const pad=n=>String(n).padStart(2,'0');
+const dstr=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const todayStr=()=>dstr(new Date());
+const fmtDate=t=>new Date(t).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'});
+const mmss=s=>{s=Math.max(0,Math.round(s));return pad(Math.floor(s/60))+':'+pad(s%60)};
+
+/* ============ state ============ */
+const KEY='sigap-asn-v1';
+const FULLMAX={TWK:150,TIU:175,TKP:225};
+function fresh(){return{user:null,hist:[],done:{},xp:0,days:[],cnt:0,bk:[],wrong:[],stat:{TWK:{p:0,m:0},TIU:{p:0,m:0},TKP:{p:0,m:0}},posts:null,fc:{},run:null,pg:{TWK:65,TIU:80,TKP:166},theme:null}}
+function load(){try{const r=localStorage.getItem(KEY);if(r)return Object.assign(fresh(),JSON.parse(r))}catch(e){}return fresh()}
+let S=load();
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+function touchDay(){const t=todayStr();if(!S.days.includes(t)){S.days.push(t);S.days=S.days.slice(-120)}}
+function streak(){let n=0;const d=new Date();if(!S.days.includes(dstr(d)))d.setDate(d.getDate()-1);while(S.days.includes(dstr(d))){n++;d.setDate(d.getDate()-1)}return n}
+const level=()=>Math.floor(S.xp/200)+1;
+function addXP(n){S.xp+=n;touchDay()}
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),2600)}
+function modal(html){$('#modalBox').innerHTML=html;$('#modal').classList.add('on')}
+function closeModal(){$('#modal').classList.remove('on')}
+function mastery(sub){const s=S.stat[sub];return s.m?s.p/s.m:null}
+
+/* ============ bank soal ============ */
+const TWK=[
+["Pancasila","Lambang sila ketiga Pancasila adalah …",["Rantai","Pohon beringin","Kepala banteng","Padi dan kapas","Bintang"],1,"Sila ke-3 Persatuan Indonesia berlambang pohon beringin."],
+["Pancasila","Rumusan Pancasila yang sah sebagai dasar negara ditetapkan oleh PPKI pada …",["1 Juni 1945","22 Juni 1945","17 Agustus 1945","18 Agustus 1945","29 Agustus 1945"],3,"PPKI mengesahkan UUD 1945 beserta Pembukaannya (rumusan final Pancasila) pada 18 Agustus 1945."],
+["Pancasila","Perilaku yang mencerminkan sila keempat adalah …",["Membantu korban banjir","Menyelesaikan perbedaan pendapat melalui musyawarah","Beribadah sesuai agama","Menjaga persatuan antarsuku","Membagi hasil usaha secara adil"],1,"Sila ke-4 menekankan permusyawaratan/perwakilan dalam mengambil keputusan."],
+["UUD 1945","Dasar negara Indonesia tercantum dalam Pembukaan UUD 1945 alinea ke …",["1","2","3","4","5"],3,"Rumusan Pancasila terdapat pada alinea keempat."],
+["UUD 1945","UUD NRI 1945 telah diamandemen sebanyak …",["2 kali","3 kali","4 kali","5 kali","6 kali"],2,"Amandemen dilakukan empat kali pada 1999–2002."],
+["UUD 1945","Kedaulatan berada di tangan rakyat dan dilaksanakan menurut UUD diatur dalam …",["Pasal 1 ayat (1)","Pasal 1 ayat (2)","Pasal 1 ayat (3)","Pasal 2 ayat (1)","Pasal 3 ayat (1)"],1,"Pasal 1 ayat (2) UUD NRI 1945."],
+["UUD 1945","Ketentuan bahwa Indonesia adalah negara hukum terdapat dalam …",["Pasal 1 ayat (1)","Pasal 1 ayat (2)","Pasal 1 ayat (3)","Pasal 27 ayat (1)","Pasal 28D"],2,"Pasal 1 ayat (3): Negara Indonesia adalah negara hukum."],
+["UUD 1945","Lembaga yang berwenang menguji undang-undang terhadap UUD adalah …",["Mahkamah Agung","Mahkamah Konstitusi","Komisi Yudisial","DPR","BPK"],1,"Pengujian UU terhadap UUD adalah kewenangan Mahkamah Konstitusi. MA menguji peraturan di bawah UU terhadap UU."],
+["UUD 1945","Hak asasi manusia diatur khusus dalam UUD NRI 1945 pada …",["Pasal 18–18B","Pasal 20–22","Pasal 28A–28J","Pasal 30–31","Pasal 33–34"],2,"Bab XA tentang Hak Asasi Manusia: Pasal 28A sampai 28J."],
+["UUD 1945","Perekonomian disusun sebagai usaha bersama berdasar asas kekeluargaan menurut …",["Pasal 31","Pasal 32","Pasal 33","Pasal 34","Pasal 35"],2,"Pasal 33 ayat (1) UUD NRI 1945."],
+["UUD 1945","Lembaga negara yang memeriksa pengelolaan dan tanggung jawab keuangan negara adalah …",["BPK","BPKP","KPK","Kejaksaan","DPD"],0,"BPK, diatur dalam Pasal 23E."],
+["UUD 1945","Sistem pemerintahan Indonesia menurut UUD NRI 1945 adalah …",["Parlementer","Presidensial","Semi-presidensial","Kolegial","Monarki konstitusional"],1,"Presiden adalah kepala negara sekaligus kepala pemerintahan dan dipilih langsung."],
+["Sejarah","Teks proklamasi kemerdekaan diketik oleh …",["Ir. Soekarno","Moh. Hatta","Sayuti Melik","Ahmad Soebardjo","Soekarni"],2,"Sayuti Melik mengetik naskah dari tulisan tangan Soekarno dengan beberapa perubahan."],
+["Sejarah","Peristiwa Rengasdengklok terjadi karena …",["Golongan muda mendesak proklamasi segera setelah Jepang menyerah","Belanda menyerbu Jakarta","BPUPKI dibubarkan","Sekutu mendarat di Jawa","Sidang PPKI ditunda"],0,"Golongan muda mendesak Soekarno-Hatta mempercepat proklamasi."],
+["Sejarah","Sumpah Pemuda diikrarkan pada Kongres Pemuda …",["I tahun 1926","II tahun 1928","III tahun 1930","II tahun 1938","I tahun 1908"],1,"Kongres Pemuda II, 27–28 Oktober 1928."],
+["Sejarah","Piagam Jakarta dirumuskan pada tanggal …",["1 Juni 1945","22 Juni 1945","7 Agustus 1945","17 Agustus 1945","18 Agustus 1945"],1,"Panitia Sembilan merumuskannya pada 22 Juni 1945."],
+["Sejarah","Semboyan Bhinneka Tunggal Ika diambil dari kitab …",["Negarakertagama","Sutasoma","Pararaton","Arjunawiwaha","Bharatayuddha"],1,"Kakawin Sutasoma karya Mpu Tantular."],
+["Pilar Negara","Yang BUKAN termasuk empat pilar kebangsaan adalah …",["Pancasila","UUD NRI 1945","NKRI","Bhinneka Tunggal Ika","Trias Politika"],4,"Empat pilar: Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika."],
+["Pilar Negara","Lambang negara Garuda Pancasila diatur dalam …",["Pasal 35","Pasal 36","Pasal 36A","Pasal 36B","Pasal 36C"],2,"Pasal 36A UUD NRI 1945."],
+["Pilar Negara","Pemilihan umum di Indonesia dilaksanakan dengan asas …",["Langsung, umum, bebas, rahasia, jujur, adil","Langsung, universal, bebas, rahasia","Umum, wajib, bebas, adil","Perwakilan, rahasia, bebas","Langsung, terbuka, jujur, adil"],0,"Asas Luber Jurdil (Pasal 22E)."],
+["Pilar Negara","Pembagian kekuasaan menjadi eksekutif, legislatif, dan yudikatif dikemukakan oleh …",["John Locke","Montesquieu","Jean Bodin","J.J. Rousseau","Aristoteles"],1,"Montesquieu mengemukakan trias politika."],
+["Pilar Negara","Otonomi daerah di Indonesia diatur terutama dalam UU …",["No. 23 Tahun 2014","No. 5 Tahun 2014","No. 39 Tahun 1999","No. 12 Tahun 2011","No. 17 Tahun 2003"],0,"UU 23/2014 tentang Pemerintahan Daerah."],
+["Pilar Negara","ASEAN didirikan pada 8 Agustus 1967 melalui deklarasi di …",["Jakarta","Manila","Bangkok","Kuala Lumpur","Singapura"],2,"Deklarasi Bangkok, ditandatangani lima negara pendiri."],
+["Bela Negara","Hak dan kewajiban warga negara ikut serta dalam pembelaan negara diatur dalam …",["Pasal 27 ayat (3)","Pasal 28","Pasal 29","Pasal 31","Pasal 34"],0,"Pasal 27 ayat (3), diperkuat Pasal 30 ayat (1)."],
+["Bela Negara","Contoh bela negara oleh seorang ASN dalam keseharian adalah …",["Menghindari tugas berisiko","Bekerja jujur, disiplin, dan melayani masyarakat dengan baik","Hanya mengikuti upacara bendera","Menunggu perintah atasan untuk semua hal","Mengutamakan kepentingan kelompok"],1,"Bela negara nonmiliter: menjalankan profesi dengan integritas."],
+["Nasionalisme","Sikap nasionalisme di tengah arus globalisasi adalah …",["Menolak semua budaya asing","Mencintai produk dalam negeri dan tetap terbuka pada kemajuan","Meniru gaya hidup asing","Tidak peduli perkembangan dunia","Menganggap daerah sendiri paling unggul"],1,"Nasionalisme adalah cinta tanah air yang terbuka dan selektif."],
+["Nasionalisme","Yang termasuk Tri Gatra dalam ketahanan nasional adalah …",["Ideologi","Politik","Demografi","Ekonomi","Pertahanan keamanan"],2,"Tri Gatra: geografi, demografi, sumber kekayaan alam."],
+["Integritas","Menemukan rekan ASN menerima gratifikasi, tindakan yang sesuai nilai integritas adalah …",["Mengabaikannya","Meminta bagian","Melaporkan melalui mekanisme pelaporan yang berlaku","Menyebarkannya di media sosial","Menegur di depan umum"],2,"Gratifikasi dilaporkan ke KPK atau unit pengendali gratifikasi sesuai aturan."],
+["Integritas","Undang-undang yang mengatur hak asasi manusia secara umum adalah UU …",["No. 39 Tahun 1999","No. 26 Tahun 2000","No. 8 Tahun 1981","No. 31 Tahun 1999","No. 5 Tahun 2014"],0,"UU 39/1999 tentang HAM. UU 26/2000 mengatur Pengadilan HAM."],
+["Bahasa Indonesia","Kata baku yang tepat adalah …",["Analisa","Analisis","Analysis","Analis-is","Analisys"],1,"Bentuk baku: analisis."],
+["Bahasa Indonesia","Penulisan yang benar menurut ejaan bahasa Indonesia adalah …",["di rumah","dirumah","di-rumah","di rumahkan","dirumah-kan"],0,"Kata depan 'di' ditulis terpisah dari kata yang menunjukkan tempat."],
+["Bahasa Indonesia","Kalimat efektif di bawah ini adalah …",["Para peserta-peserta hadir tepat waktu.","Peserta ujian hadir tepat waktu.","Peserta ujian-ujian hadir tepat waktu.","Banyak para peserta hadir tepat waktu.","Para peserta ujian-ujian hadir."],1,"Hindari pemborosan kata dan pelaku jamak ganda."]
+];
+const TIUH=[
+["Verbal: Sinonim","Sinonim kata EKSPLISIT adalah …",["Tersirat","Terang","Rumit","Samar","Tertutup"],1,"Eksplisit berarti jelas dan terus terang."],
+["Verbal: Sinonim","Sinonim kata TRANSPARAN adalah …",["Terbuka","Tertutup","Tipis","Berat","Padat"],0,"Transparan berarti tembus pandang, dalam konteks lembaga berarti terbuka."],
+["Verbal: Sinonim","Sinonim kata MITIGASI adalah …",["Penundaan","Pengurangan dampak","Pembiayaan","Pelaporan","Pengabaian"],1,"Mitigasi adalah tindakan mengurangi risiko atau dampak."],
+["Verbal: Antonim","Antonim kata KOLEKTIF adalah …",["Bersama","Individual","Gabungan","Umum","Massal"],1,"Kolektif (bersama) berlawanan dengan individual (perseorangan)."],
+["Verbal: Antonim","Antonim kata PROGRESIF adalah …",["Maju","Dinamis","Regresif","Aktif","Modern"],2,"Progresif (maju) berlawanan dengan regresif (mundur)."],
+["Verbal: Analogi","Dokter : Rumah sakit = Hakim : …",["Pengadilan","Penjara","Kantor pos","Sekolah","Kejaksaan"],0,"Profesi dan tempat kerjanya."],
+["Verbal: Analogi","Suhu : Termometer = Berat : …",["Penggaris","Timbangan","Jam","Meteran","Barometer"],1,"Besaran dan alat ukurnya."],
+["Verbal: Analogi","Pena : Menulis = Pisau : …",["Tajam","Dapur","Memotong","Logam","Makan"],2,"Alat dan fungsinya."],
+["Logika: Silogisme","Semua hakim adalah sarjana hukum. Semua sarjana hukum memahami undang-undang. Kesimpulan yang tepat: …",["Semua hakim memahami undang-undang","Sebagian hakim tidak memahami undang-undang","Semua yang memahami undang-undang adalah hakim","Tidak ada hakim yang sarjana hukum","Sebagian sarjana hukum tidak memahami undang-undang"],0,"Hakim ⊂ sarjana hukum ⊂ paham UU, sehingga semua hakim paham UU."],
+["Logika: Silogisme","Semua ASN adalah pelayan publik. Sebagian pelayan publik berprestasi. Kesimpulan yang tepat: …",["Semua ASN berprestasi","Sebagian ASN berprestasi","Tidak ada ASN berprestasi","Semua pelayan publik adalah ASN","Tidak dapat ditarik kesimpulan"],4,"Pelayan publik yang berprestasi belum tentu termasuk ASN, jadi tidak ada kesimpulan pasti."],
+["Logika: Silogisme","Jika hujan turun, maka jalan basah. Jalan tidak basah. Kesimpulan: …",["Hujan turun","Hujan tidak turun","Jalan kering karena panas","Mungkin hujan turun","Tidak dapat disimpulkan"],1,"Modus tollens: jika p maka q, tidak q, maka tidak p."],
+["Logika: Analitis","Andi lebih tinggi dari Budi, Budi lebih tinggi dari Cici, dan Dedi lebih pendek dari Cici. Siapa yang paling pendek?",["Andi","Budi","Cici","Dedi","Tidak dapat ditentukan"],3,"Urutan: Andi > Budi > Cici > Dedi."],
+["Logika: Analitis","Rapat evaluasi diadakan setelah hari Selasa dan sebelum hari Jumat, tetapi bukan hari Rabu. Rapat diadakan hari …",["Senin","Selasa","Rabu","Kamis","Sabtu"],3,"Antara Selasa dan Jumat ada Rabu dan Kamis. Rabu dikecualikan."],
+["Figural dan Pola","Lanjutkan pola: ▲ ► ▼ ◄ ▲ ► ?",["▲","►","▼","◄","■"],2,"Empat simbol berulang: ▲ ► ▼ ◄."],
+["Deret Huruf","Lanjutkan: A, B, D, G, K, …",["N","O","P","Q","R"],2,"Loncat +1, +2, +3, +4, lalu +5. K (11) + 5 = 16 = P."]
+];
+const TKP_DEF={
+"Pelayanan Publik":"Skor tertinggi: ramah, solutif, sesuai SOP, adil untuk semua pemohon, dan menuntaskan layanan.",
+"Jejaring Kerja":"Skor tertinggi: komunikasi langsung, kolaboratif, mengutamakan tujuan tim, bukan ego pribadi.",
+"Sosial Budaya":"Skor tertinggi: menghormati perbedaan, menyesuaikan diri, dan menegur dengan santun bila ada diskriminasi.",
+"TIK":"Skor tertinggi: verifikasi informasi, menjaga keamanan data, memakai kanal resmi, dan mau belajar teknologi baru.",
+"Profesionalisme":"Skor tertinggi: jujur, bertanggung jawab, proaktif, menolak penyimpangan, dan melapor lewat mekanisme resmi.",
+"Anti Radikalisme":"Skor tertinggi: berpegang pada Pancasila, berdialog, menolak ajakan intoleran, dan melapor jika mengarah pada kekerasan."
+};
+const TKP=[
+["Pelayanan Publik","Seorang warga datang ke loket menjelang jam istirahat membawa berkas yang kurang satu dokumen. Anda …",["Menolak berkas dan meminta datang besok","Menjelaskan dokumen yang kurang, membantu mencari solusinya, lalu memproses segera setelah lengkap","Menerima berkas dan melengkapi sendiri dokumennya","Meminta warga menunggu sampai setelah istirahat","Mengarahkan warga ke rekan lain"],"25132"],
+["Pelayanan Publik","Antrean layanan panjang dan seorang pemohon marah karena menunggu lama. Sikap Anda …",["Membalas dengan nada tinggi","Mengabaikannya","Menenangkan, meminta maaf, menjelaskan estimasi waktu, dan melayani sesuai urutan","Mendahulukan pemohon itu agar tenang","Meminta satpam menanganinya"],"12523"],
+["Pelayanan Publik","Pemohon lansia kesulitan mengisi formulir daring. Anda …",["Menyuruhnya meminta bantuan anaknya","Mengisikan sebagian formulir sambil menjelaskan langkahnya","Mendampingi dan membimbing sampai selesai dengan sabar","Memberi brosur panduan lalu melanjutkan pekerjaan lain","Mengatakan itu bukan tugas Anda"],"24531"],
+["Pelayanan Publik","Anda menerima keluhan warga lewat kanal pengaduan tentang layanan lambat, padahal bukan bidang Anda. Anda …",["Mengabaikannya","Meneruskan ke unit terkait dan memantau tindak lanjut sampai warga mendapat jawaban","Membalas bahwa itu bukan urusan Anda","Meneruskan ke unit terkait tanpa memantau","Menghapus keluhan itu"],"15241"],
+["Pelayanan Publik","Atasan meminta Anda mempercepat layanan dengan melewati prosedur untuk seorang kenalannya. Anda …",["Menuruti permintaan itu","Menolak dengan halus dan menjelaskan layanan harus sesuai SOP dengan perlakuan yang sama","Menuruti dan meminta imbalan","Meminta kenalan itu mengantre tanpa penjelasan","Menunda sampai atasan lupa"],"15132"],
+["Pelayanan Publik","Sistem layanan mati saat banyak pemohon menunggu. Anda …",["Menyuruh mereka pulang tanpa informasi","Menginformasikan kendala, melayani manual bila mungkin, dan mencatat pemohon agar diprioritaskan saat sistem pulih","Menunggu sistem pulih sambil beristirahat","Menginformasikan kendala, meminta maaf, lalu mempersilakan menunggu","Menyalahkan tim TI di depan pemohon"],"15241"],
+["Pelayanan Publik","Pemohon penyandang disabilitas tiba di kantor yang aksesnya hanya lewat tangga. Anda …",["Meminta ia naik sendiri","Melayani di lantai dasar dan mengusulkan perbaikan akses kepada pimpinan","Melayani di lantai dasar tanpa usulan lanjutan","Meminta ia mengajak pendamping","Menyarankan layanan daring tanpa membantu"],"15423"],
+["Pelayanan Publik","Pemohon bertanya tentang prosedur yang belum Anda kuasai. Anda …",["Menjawab sekenanya","Mengatakan tidak tahu","Mengecek SOP atau bertanya ke rekan yang paham, lalu memberi informasi akurat","Mengarahkan ke petugas lain tanpa mengantar","Meminta pemohon mencari di internet"],"12532"],
+["Jejaring Kerja","Rekan Anda sering terlambat menyerahkan bagian tugasnya sehingga laporan tim mundur. Anda …",["Melapor ke atasan tanpa bicara dengannya","Berbicara empat mata, menanyakan kendalanya, menawarkan bantuan, dan menyepakati tenggat","Mengerjakan bagiannya diam-diam","Membiarkannya","Menegurnya di grup"],"25312"],
+["Jejaring Kerja","Anda diminta bekerja sama dengan unit lain yang punya kepentingan berbeda. Anda …",["Menghindari komunikasi","Mengidentifikasi tujuan bersama, mengadakan koordinasi, dan menyepakati peran","Menunggu unit lain menghubungi","Mengerjakan bagian Anda saja","Mengeluh ke atasan"],"15232"],
+["Jejaring Kerja","Dua rekan Anda berselisih dan mengganggu kerja tim. Anda …",["Memihak yang lebih dekat","Menjadi penengah, mempertemukan keduanya, dan memfokuskan pada tujuan tim","Membiarkan karena itu urusan mereka","Melapor ke atasan agar diselesaikan","Membicarakannya dengan rekan lain"],"15231"],
+["Jejaring Kerja","Pendapat Anda ditolak dalam rapat, padahal Anda yakin lebih baik. Anda …",["Diam dan tidak berkontribusi lagi","Menerima keputusan, tetap melaksanakan, dan menyampaikan data pendukung pada kesempatan berikutnya","Memaksakan pendapat","Menjalankan keputusan sambil menggerutu pada rekan","Menerima keputusan tanpa mengajukan data lagi"],"15224"],
+["Jejaring Kerja","Rekan baru kesulitan beradaptasi dan sering bertanya. Anda …",["Menyuruhnya membaca manual","Membimbing dan berbagi pengalaman sesuai kemampuan","Menjawab hanya saat sempat","Menghindarinya","Meminta atasan menugaskan orang lain"],"25312"],
+["Jejaring Kerja","Atasan memberi tugas mendadak saat Anda mengerjakan proyek penting tim. Anda …",["Menolak tugas mendadak","Mengerjakan tugas mendadak dan mengabaikan proyek tim","Mendiskusikan prioritas dengan atasan dan tim agar semuanya selesai","Mengerjakan keduanya sambil lembur tanpa melapor","Meminta rekan mengerjakannya"],"12532"],
+["Jejaring Kerja","Hasil kerja tim ternyata hanya dipuji sebagai hasil kerja Anda. Anda …",["Menerima pujian itu","Menyampaikan bahwa itu kerja bersama dan menyebut kontribusi anggota tim","Diam saja","Menyampaikan sebagian saja","Mengatakan Anda paling berjasa"],"15231"],
+["Jejaring Kerja","Tim berbeda pendapat soal metode kerja dan waktu terbatas. Anda …",["Mengusulkan voting tanpa diskusi","Menyerahkan keputusan ke atasan tanpa diskusi","Mendengar argumen masing-masing lalu menyepakati metode paling efektif berdasarkan data","Menunda keputusan","Mengerjakan sendiri-sendiri"],"32512"],
+["Sosial Budaya","Rekan beragama lain sedang beribadah dan Anda butuh bantuannya segera. Anda …",["Memanggilnya langsung","Menunggu ibadahnya selesai dan mengerjakan bagian lain lebih dulu","Meminta orang lain membantu","Mengeluh pada rekan","Menunda semua pekerjaan"],"15312"],
+["Sosial Budaya","Lingkungan tugas baru memiliki adat berbeda dari kebiasaan Anda. Anda …",["Tetap memakai adat sendiri","Mempelajari dan menyesuaikan diri dengan menghormati adat setempat","Menjauh dari lingkungan itu","Mengkritik adat setempat","Mengikuti sebagian saja"],"15213"],
+["Sosial Budaya","Di grup pesan kantor muncul candaan bernuansa SARA. Anda …",["Ikut tertawa","Mengingatkan dengan sopan agar tidak diulang dan menyampaikan nilai keberagaman","Keluar dari grup","Diam saja","Membalas dengan candaan serupa"],"15221"],
+["Sosial Budaya","Anda ditugaskan di daerah yang bahasanya belum Anda pahami. Anda …",["Menolak penugasan","Belajar bahasa dasar dan bergaul dengan warga","Selalu memakai penerjemah","Hanya berbicara bahasa nasional","Mengurung diri"],"15321"],
+["Sosial Budaya","Anda diundang perayaan hari besar agama lain di kantor. Anda …",["Menolak karena berbeda agama","Hadir, menghormati, dan menjaga batasan keyakinan pribadi","Hadir sambil mengkritik","Hadir sebentar saja","Mengirim ucapan lewat pesan"],"15134"],
+["Sosial Budaya","Rekan dari daerah lain dicemooh karena logatnya. Anda …",["Ikut tertawa","Membela dengan sopan dan mengingatkan pelaku","Diam","Menyuruh rekan itu mengubah logatnya","Meninggalkan ruangan"],"15223"],
+["Sosial Budaya","Masyarakat mengkritik instansi kurang peka pada kearifan lokal. Anda …",["Mengabaikan kritik","Menjadikannya masukan dan mengusulkan program yang melibatkan tokoh lokal","Membalas kritik di media sosial","Menunggu perintah","Menyampaikan ke atasan tanpa usulan"],"15123"],
+["TIK","Anda menerima pesan berantai tentang kebijakan instansi yang belum jelas kebenarannya. Anda …",["Menyebarkannya agar orang waspada","Memeriksa ke sumber resmi sebelum membagikan, dan meluruskan bila hoaks","Mengabaikannya","Menyebarkan dengan catatan ‘belum tentu benar’","Meneruskan ke atasan saja"],"15324"],
+["TIK","Rekan meminta kata sandi akun kerja Anda untuk menyelesaikan tugasnya. Anda …",["Memberikannya","Menolak dan membantu lewat jalur akses resmi","Memberikannya lalu mengganti sandi","Memberikannya lewat telepon","Menolak tanpa menawarkan solusi"],"15213"],
+["TIK","Aplikasi baru wajib dipakai di unit Anda, tetapi Anda belum terbiasa. Anda …",["Tetap memakai cara lama","Mengikuti pelatihan atau tutorial, berlatih, dan bertanya bila perlu","Menyerahkan pekerjaan itu ke rekan","Menunggu ada yang mengajari","Mengeluh"],"15231"],
+["TIK","Anda menemukan email mencurigakan yang meminta Anda mengeklik tautan. Anda …",["Mengeklik tautan itu","Tidak mengeklik, melaporkan ke tim keamanan TI, lalu menghapusnya","Meneruskannya ke rekan","Menghapusnya saja","Membalas menanyakan pengirimnya"],"15132"],
+["TIK","Anda perlu menyimpan dokumen kerja yang bersifat rahasia. Anda …",["Menyimpannya di flashdisk pribadi","Menyimpannya di penyimpanan resmi instansi dengan akses terbatas","Menyimpannya di email pribadi","Menyimpannya di komputer dengan sandi sendiri","Menyimpannya di penyimpanan awan publik"],"15132"],
+["TIK","Informasi publik instansi perlu disebarkan dan masyarakat banyak memakai media sosial. Anda …",["Tidak mempublikasikannya","Mengusulkan kanal digital resmi dengan konten akurat dan mudah dipahami","Memakai akun pribadi untuk menyebarkan","Tetap memakai papan pengumuman saja","Meminta pihak lain mengurusnya"],"15232"],
+["TIK","Rekan mengunggah foto dokumen internal ke media sosial. Anda …",["Membiarkannya","Memintanya menghapus unggahan dan melapor sesuai aturan bila perlu","Ikut menyukai unggahan itu","Mengomentari di media sosial","Menegur lisan saja"],"15124"],
+["Profesionalisme","Menjelang tenggat Anda menemukan kesalahan data pada laporan yang sudah dikirim. Anda …",["Membiarkannya","Segera melaporkan, memperbaiki, dan mengirim ulang laporan","Menunggu ada yang menyadari","Memperbaiki diam-diam","Menyalahkan sumber data"],"15132"],
+["Profesionalisme","Atasan menawarkan kenaikan jabatan bila Anda memanipulasi data. Anda …",["Menerima tawaran itu","Menolak tegas dan melaporkan lewat mekanisme resmi","Pura-pura setuju","Menolak tanpa melapor","Meminta waktu berpikir"],"15142"],
+["Profesionalisme","Mitra kerja mengirim parsel menjelang penetapan pemenang pengadaan. Anda …",["Menerimanya","Menolak dan melaporkan sebagai gratifikasi ke unit pengendali gratifikasi","Menerima lalu membagikan ke tim","Menerima setelah proses selesai","Menolak tanpa melapor"],"15224"],
+["Profesionalisme","Pekerjaan Anda selesai lebih cepat dari rencana. Anda …",["Beristirahat","Memeriksa ulang hasil, lalu menawarkan bantuan atau mengambil tugas lain","Pulang lebih awal","Menyerahkan pekerjaan lalu menunggu tugas","Menyembunyikannya agar tidak diberi tugas lagi"],"25131"],
+["Profesionalisme","Anda ditugaskan pada bidang yang belum Anda kuasai. Anda …",["Menolak","Mempelajarinya, meminta bimbingan, dan menerima tantangan","Mengerjakan asal jadi","Meminta dipindahkan","Menunggu arahan"],"15123"],
+["Profesionalisme","Atasan mengkritik pekerjaan Anda dengan pedas di depan umum. Anda …",["Membalas kritik itu","Mendengarkan, mencatat masukan, memperbaiki, lalu berdiskusi pribadi bila perlu","Diam dan sakit hati","Mengeluh ke rekan","Mengundurkan diri"],"15221"],
+["Profesionalisme","Anda memegang dua tugas dengan tenggat sama. Anda …",["Mengerjakan yang paling mudah dulu","Menyusun prioritas berdasarkan urgensi dan mengomunikasikannya ke atasan","Mengerjakan keduanya setengah-setengah","Meminta perpanjangan tanpa usaha","Mengerjakan sesuai urutan penerimaan"],"25213"],
+["Profesionalisme","Rekan meminta Anda memakai fasilitas kantor untuk kepentingan pribadinya. Anda …",["Mengizinkan","Menolak dengan sopan dan menjelaskan fasilitas hanya untuk kepentingan dinas","Mengizinkan sekali ini saja","Pura-pura tidak tahu","Melaporkan tanpa berbicara dengannya"],"15123"],
+["Anti Radikalisme","Rekan sering mengajak Anda ke pengajian yang mengkritik Pancasila dan pemerintah secara ekstrem. Anda …",["Ikut serta","Menolak, menyampaikan kesetiaan pada Pancasila, dan melapor ke pimpinan bila berlanjut","Ikut sekali untuk mengetahui isinya","Menolak tanpa penjelasan","Menyebarkannya di media sosial"],"15231"],
+["Anti Radikalisme","Anda menemukan konten ujaran kebencian terhadap kelompok tertentu di media sosial. Anda …",["Menyebarkannya","Melaporkan ke platform atau pihak berwenang tanpa menyebarkan","Mengabaikannya","Mengomentari dengan marah","Menyimpannya tanpa tindakan"],"15223"],
+["Anti Radikalisme","Seorang kenalan mengajak Anda menolak upacara bendera dengan alasan keyakinan. Anda …",["Mengikutinya","Menjelaskan makna upacara sebagai penghormatan pada bangsa dan mengajak berdialog","Menjauhinya","Menegur dengan kasar","Membiarkannya"],"15232"],
+["Anti Radikalisme","Di lingkungan rumah ada pihak menyebarkan pandangan intoleran terhadap warga minoritas. Anda …",["Ikut menyebarkan","Mengajak tokoh masyarakat berdialog, memperkuat kerukunan, dan melapor bila mengarah pada kekerasan","Mengabaikannya","Mengusir pelaku","Pindah rumah"],"15221"],
+["Anti Radikalisme","Teman mengatakan ideologi negara sebaiknya diganti dan meminta dukungan Anda. Anda …",["Mendukungnya","Menyampaikan Pancasila adalah kesepakatan bangsa dan mengajak diskusi yang sehat","Menghindar","Memutus pertemanan","Mendiamkannya"],"15222"],
+["Anti Radikalisme","Anda mendapati rekan memposting materi yang mengagungkan kelompok radikal. Anda …",["Menyukai unggahan itu","Menegur, menjelaskan bahayanya, dan melaporkan bila berlanjut","Mengabaikannya","Membalas dengan hinaan","Melaporkan tanpa pernah menegur"],"15224"],
+["Anti Radikalisme","Dalam diskusi kantor muncul pandangan bahwa keputusan harus mengikuti satu kelompok keyakinan. Anda …",["Mengikuti arus","Mengingatkan bahwa keputusan berdasar aturan dan kepentingan publik, serta menghormati semua pihak","Diam","Menentang dengan kasar","Meninggalkan rapat"],"15221"]
+];
+const POOL={
+  TWK:TWK.map((r,i)=>({id:'W'+i,sub:'TWK',tag:r[0],q:r[1],o:r[2],a:r[3],e:r[4]})),
+  TIUH:TIUH.map((r,i)=>({id:'V'+i,sub:'TIU',tag:r[0],q:r[1],o:r[2],a:r[3],e:r[4]})),
+  TKP:TKP.map((r,i)=>({id:'K'+i,sub:'TKP',tag:r[0],q:r[1],o:r[2],s:r[3],e:TKP_DEF[r[0]]}))
+};
+/* generator soal numerik */
+function numQ(r,tag,q,ans,e,pre='',suf=''){
+  const set=[ans];const step=Math.max(1,Math.round(Math.abs(ans)*.1));let g=0;
+  while(set.length<5&&g++<80){const v=ans+ri(r,1,4)*step*(r()<.5?-1:1);if(v>0&&!set.includes(v))set.push(v)}
+  let n=1;while(set.length<5){const v=ans+n++;if(!set.includes(v))set.push(v)}
+  const o=shuf(set,r);
+  return{tag,q,o:o.map(v=>pre+nf(v)+suf),a:o.indexOf(ans),e};
+}
+const TG={d:'Numerik: Deret',p:'Numerik: Persen dan Pecahan',b:'Numerik: Perbandingan',k:'Numerik: Kecepatan dan Pekerjaan',c:'Numerik: Cerita dan Usia',a:'Numerik: Aritmatika dan Rata-rata'};
+const GENS=[
+{tag:TG.d,f:r=>{const a=ri(r,2,20),d=ri(r,2,9),t=[0,1,2,3,4].map(i=>a+i*d);return numQ(r,TG.d,`Lanjutkan deret: ${t.join(', ')}, …`,a+5*d,`Beda tetap +${d}, sehingga suku berikutnya ${t[4]} + ${d} = ${a+5*d}.`)}},
+{tag:TG.d,f:r=>{const a=ri(r,1,4),m=ri(r,2,3),t=[0,1,2,3].map(i=>a*m**i);return numQ(r,TG.d,`Lanjutkan deret: ${t.join(', ')}, …`,a*m**4,`Setiap suku dikali ${m}: ${t[3]} × ${m} = ${a*m**4}.`)}},
+{tag:TG.d,f:r=>{const s=ri(r,1,10),d=ri(r,1,4),k=ri(r,1,3);const t=[s];let df=d;for(let i=0;i<4;i++){t.push(t[i]+df);df+=k}return numQ(r,TG.d,`Lanjutkan deret: ${t.join(', ')}, …`,t[4]+df,`Selisih antarsuku naik ${k} setiap langkah. Selisih berikutnya ${df}, jadi ${t[4]} + ${df} = ${t[4]+df}.`)}},
+{tag:TG.p,f:r=>{const n=ri(r,3,40)*20,p=pick(r,[10,15,20,25,30,40,60,75]);return numQ(r,TG.p,`Berapa ${p}% dari ${nf(n)}?`,n*p/100,`${p}/100 × ${nf(n)} = ${nf(n*p/100)}.`)}},
+{tag:TG.p,f:r=>{const [a,b]=pick(r,[[1,2],[1,3],[2,3],[3,4],[2,5],[3,5],[5,6]]);const n=b*ri(r,4,40);return numQ(r,TG.p,`Berapa ${a}/${b} dari ${nf(n)}?`,n/b*a,`${nf(n)} ÷ ${b} × ${a} = ${nf(n/b*a)}.`)}},
+{tag:TG.b,f:r=>{const [a,b]=pick(r,[[2,3],[3,4],[3,5],[2,5],[4,5],[1,4]]);const u=ri(r,2,40)*5000;return numQ(r,TG.b,`Uang Rina dan Sari berbanding ${a} : ${b}. Jika jumlah uang mereka Rp${nf((a+b)*u)}, uang Rina adalah …`,a*u,`Satu bagian = ${nf((a+b)*u)} ÷ ${a+b} = ${nf(u)}. Rina ${a} bagian = ${nf(a*u)}.`,'Rp')}},
+{tag:TG.k,f:r=>{const v=pick(r,[40,50,60,72,80,90]),t=ri(r,2,6);return numQ(r,TG.k,`Sebuah mobil menempuh jarak ${nf(v*t)} km dengan kecepatan rata-rata ${v} km/jam. Waktu tempuhnya (jam) adalah …`,t,`Waktu = jarak ÷ kecepatan = ${nf(v*t)} ÷ ${v} = ${t} jam.`)}},
+{tag:TG.k,f:r=>{const [x,y,t]=pick(r,[[6,12,4],[10,15,6],[12,24,8],[20,30,12],[15,30,10],[12,6,4],[8,24,6],[20,5,4]]);return numQ(r,TG.k,`Andi dapat menyelesaikan suatu pekerjaan dalam ${x} hari, Budi dalam ${y} hari. Jika bekerja bersama, pekerjaan selesai dalam … hari.`,t,`1/${x} + 1/${y} = 1/${t} per hari, sehingga ${t} hari.`)}},
+{tag:TG.c,f:r=>{const h=ri(r,2,40)*50000,d=pick(r,[10,20,25,30,40,50]);return numQ(r,TG.c,`Harga sebuah tas Rp${nf(h)} mendapat diskon ${d}%. Harga yang harus dibayar adalah …`,h*(100-d)/100,`Bayar ${100-d}% × ${nf(h)} = ${nf(h*(100-d)/100)}.`,'Rp')}},
+{tag:TG.c,f:r=>{const k=pick(r,[2,3,4]),c=ri(r,5,20);return numQ(r,TG.c,`Usia ayah ${k} kali usia anaknya. Jumlah usia mereka ${c*(k+1)} tahun. Usia anak adalah … tahun.`,c,`Anak = x, ayah = ${k}x, jumlah ${k+1}x = ${c*(k+1)}, sehingga x = ${c}.`)}},
+{tag:TG.a,f:r=>{const a=ri(r,2,9),b=ri(r,3,12),c=ri(r,10,60),d=ri(r,1,9);return numQ(r,TG.a,`${a} × ${b} + ${c} − ${d} = …`,a*b+c-d,`Kalikan dulu: ${a*b}. Lalu ${a*b} + ${c} − ${d} = ${a*b+c-d}.`)}},
+{tag:TG.a,f:r=>{const m=ri(r,70,90),j=ri(r,1,5),x=m+6*j;return numQ(r,TG.a,`Rata-rata nilai 5 siswa adalah ${m}. Setelah satu siswa baru ditambahkan, rata-rata menjadi ${m+j}. Nilai siswa baru adalah …`,x,`Jumlah baru = 6 × ${m+j} = ${6*(m+j)}. Jumlah lama = 5 × ${m} = ${5*m}. Selisihnya ${x}.`)}}
+];
+function genTIU(seed,n,tf){const r=rngOf(seed);const gs=GENS.filter(g=>!tf||g.tag===tf);const off=ri(r,0,gs.length-1);return Array.from({length:n},(_,i)=>{const x=gs[(off+i)%gs.length].f(r);x.id='G'+seed+'-'+i;x.sub='TIU';return x})}
+
+/* paket tryout */
+const PAKET=[
+{id:'m1',nama:'Mini Tryout 1',n:[8,10,12],min:28,seed:11,ket:'Pemanasan cepat'},
+{id:'m2',nama:'Mini Tryout 2',n:[8,10,12],min:28,seed:12,ket:'Variasi soal berbeda'},
+{id:'s1',nama:'Tryout Setengah 1',n:[15,18,22],min:50,seed:21,ket:'Setengah durasi SKD'},
+{id:'s2',nama:'Tryout Setengah 2',n:[15,18,22],min:50,seed:22,ket:'Variasi soal berbeda'},
+{id:'f1',nama:'Tryout SKD Lengkap 1',n:[30,35,45],min:100,seed:31,ket:'110 soal, 100 menit, seperti CAT BKN'},
+{id:'f2',nama:'Tryout SKD Lengkap 2',n:[30,35,45],min:100,seed:32,ket:'Urutan soal diacak ulang'}
+];
+function build(p){
+  const R=k=>rngOf(p.seed*100+k);
+  const tw=shuf(POOL.TWK,R(1)).slice(0,p.n[0]);
+  const ti=shuf(POOL.TIUH.concat(genTIU(p.seed*7,20)),R(2)).slice(0,p.n[1]);
+  const tk=shuf(POOL.TKP,R(3)).slice(0,p.n[2]);
+  return tw.concat(ti,tk).map(x=>({...x}));
+}
+const itemScore=it=>it.ua==null?0:(it.sub==='TKP'?+it.s[it.ua]:(it.ua===it.a?5:0));
+
+/* ============ konten materi + flashcard ============ */
+const MATERI=[
+{id:'t1',sub:'TWK',judul:'Pancasila',poin:['Lahirnya Pancasila: pidato Soekarno 1 Juni 1945 di sidang BPUPKI. Piagam Jakarta 22 Juni 1945. Pengesahan rumusan final oleh PPKI 18 Agustus 1945.','Lambang sila: 1 Bintang, 2 Rantai, 3 Pohon beringin, 4 Kepala banteng, 5 Padi dan kapas.','Fungsi Pancasila: dasar negara, ideologi nasional, pandangan hidup, dan sumber dari segala sumber hukum.','Soal sering menanyakan perilaku yang mencerminkan sila tertentu. Cocokkan kata kunci perilaku dengan sila: musyawarah (4), gotong royong dan persatuan (3), adil (5), toleransi (1), beradab (2).'],tips:'Hafalkan lambang dan kata kunci tiap sila. Soal perilaku selalu dijawab dengan sila yang paling spesifik.'},
+{id:'t2',sub:'TWK',judul:'UUD NRI 1945',poin:['Pembukaan terdiri dari 4 alinea. Alinea 4 memuat dasar negara dan tujuan negara.','Amandemen 4 kali (1999–2002). Kedaulatan rakyat: Pasal 1 ayat (2). Negara hukum: Pasal 1 ayat (3).','Pasal penting: 27 (kesamaan kedudukan, bela negara), 28A–28J (HAM), 30 (pertahanan keamanan), 31 (pendidikan), 33 (perekonomian), 34 (kesejahteraan sosial), 36A (lambang negara).','Lembaga negara: MPR, DPR, DPD, Presiden, BPK, MA, MK, KY. MK menguji UU terhadap UUD, MA menguji peraturan di bawah UU.'],tips:'Buat tabel pasal dan isinya, lalu uji diri dengan flashcard.'},
+{id:'t3',sub:'TWK',judul:'NKRI, Bhinneka Tunggal Ika, dan Pilar Negara',poin:['Empat pilar kebangsaan: Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika.','Bhinneka Tunggal Ika bersumber dari kakawin Sutasoma karya Mpu Tantular.','Ketahanan nasional: Tri Gatra (geografi, demografi, sumber kekayaan alam) dan Panca Gatra (ideologi, politik, ekonomi, sosial budaya, pertahanan keamanan).','Otonomi daerah: UU 23/2014. Pemilu: asas Luber Jurdil.'],tips:'Soal sering memakai kata ‘bukan’. Baca perintah soal sebelum membaca pilihan.'},
+{id:'t4',sub:'TWK',judul:'Nasionalisme, Integritas, dan Bela Negara',poin:['Bela negara bukan hanya militer. Pasal 27 ayat (3) dan Pasal 30 ayat (1) memuat hak dan kewajiban setiap warga.','Contoh nonmiliter: disiplin, jujur, melayani publik, mencintai produk dalam negeri, menjaga lingkungan.','Integritas ASN: jujur, konsisten, menolak gratifikasi, dan melapor lewat mekanisme resmi. Gratifikasi wajib dilaporkan paling lambat 30 hari kerja.','Nasionalisme yang sehat terbuka pada kemajuan, tidak chauvinistik.'],tips:'Jawaban TWK bertema integritas hampir selalu: tolak, laporkan sesuai aturan, dan jangan main hakim sendiri.'},
+{id:'t5',sub:'TWK',judul:'Sejarah Pergerakan dan Kemerdekaan',poin:['Kebangkitan Nasional: 20 Mei 1908 (Budi Utomo). Sumpah Pemuda: 28 Oktober 1928 (Kongres Pemuda II).','Rengasdengklok: desakan golongan muda. Teks proklamasi diketik Sayuti Melik, dibacakan 17 Agustus 1945.','Sidang PPKI 18 Agustus 1945: mengesahkan UUD 1945, memilih Presiden dan Wakil Presiden.'],tips:'Urutkan kejadian dalam garis waktu. Soal kronologi mudah dijawab bila garis waktunya tertanam.'},
+{id:'t6',sub:'TWK',judul:'Bahasa Indonesia',poin:['Kata baku: analisis, risiko, aktif, objek, praktik, izin, kualitas, apotek.','Awalan ‘di-’ untuk kata kerja ditulis serangkai (dibaca), sedangkan kata depan ‘di’ ditulis terpisah (di rumah).','Kalimat efektif: hemat kata, tidak ambigu, tidak memakai pelaku jamak ganda (para peserta, bukan para peserta-peserta).','Paragraf: temukan kalimat utama, kalimat penjelas, dan simpulan.'],tips:'Baca pilihan jawaban dan cari bentuk yang paling hemat kata.'},
+{id:'i1',sub:'TIU',judul:'Verbal: Sinonim, Antonim, Analogi',poin:['Sinonim: cari kata dengan makna paling dekat, bukan paling umum. Antonim: cari lawan makna tepat.','Analogi: tentukan hubungan pasangan kata pertama (alat dan fungsi, profesi dan tempat, besaran dan alat ukur, bagian dan keseluruhan), lalu terapkan ke pasangan kedua.','Perbanyak kosakata baku: eksplisit, implisit, mitigasi, transparan, akuntabel, progresif, regresif.'],tips:'Buat kalimat pendek dengan kata asing agar maknanya menempel.'},
+{id:'i2',sub:'TIU',judul:'Logika dan Silogisme',poin:['Semua A adalah B, semua B adalah C, maka semua A adalah C.','Modus ponens: jika p maka q, p benar, maka q. Modus tollens: jika p maka q, tidak q, maka tidak p.','‘Sebagian’ tidak dapat diubah menjadi ‘semua’. Bila dua premis memuat ‘sebagian’ dan tidak ada penghubung, biasanya tidak ada kesimpulan pasti.','Gambar diagram Venn untuk memeriksa kesimpulan.'],tips:'Premis ‘sebagian’ adalah jebakan utama. Cek dengan diagram Venn.'},
+{id:'i3',sub:'TIU',judul:'Numerik: Deret dan Aritmatika',poin:['Deret aritmatika: Un = a + (n−1)b. Deret geometri: Un = a × r^(n−1).','Deret bertingkat: cari selisih, lalu selisih dari selisih.','Persen: bagian ÷ total × 100%. Pecahan: kalikan pembilang, bagi penyebut.','Deret campuran: periksa pola selang-seling pada suku ganjil dan genap.'],tips:'Coba dulu selisih, lalu rasio, lalu pola selang-seling. Jangan menghitung terlalu rumit.'},
+{id:'i4',sub:'TIU',judul:'Numerik: Cerita, Perbandingan, Kecepatan',poin:['Kecepatan = jarak ÷ waktu. 1 km/jam = 5/18 m/s.','Perbandingan a : b dengan total T: bagian a = a/(a+b) × T.','Pekerjaan bersama: 1/t = 1/x + 1/y.','Rata-rata: jumlah ÷ banyak data. Nilai baru = jumlah baru − jumlah lama.','Soal usia: misalkan usia termuda sebagai x, nyatakan lainnya dengan x.'],tips:'Tulis yang diketahui dan ditanya. Sebagian besar kesalahan datang dari salah baca satuan.'},
+{id:'i5',sub:'TIU',judul:'Penalaran Analitis dan Figural',poin:['Soal urutan: buat garis atau tabel dan isi dari kondisi paling pasti.','Soal jadwal: coret kemungkinan yang dikecualikan satu per satu.','Figural: periksa rotasi, pencerminan, penambahan atau pengurangan unsur, dan jumlah sisi per langkah.'],tips:'Kerjakan figural terakhir bila waktu mepet. Satu soal bernilai sama dengan soal lain.'},
+{id:'k1',sub:'TKP',judul:'Pelayanan Publik',poin:['Nilai yang dicari: ramah, cepat, tepat, sesuai SOP, tidak diskriminatif, tuntas.','Jawaban terbaik biasanya solutif: membantu pemohon sampai selesai tanpa melanggar aturan.','Hindari jawaban yang menolak mentah-mentah atau menyalahi prosedur demi kenalan.'],tips:'Cari opsi yang menyelesaikan masalah dan tetap sesuai aturan.'},
+{id:'k2',sub:'TKP',judul:'Jejaring Kerja dan Sosial Budaya',poin:['Komunikasi langsung dan santun lebih baik daripada melapor tanpa berbicara.','Utamakan tujuan tim, bukan ego pribadi.','Hormati perbedaan suku, agama, dan budaya. Tegur diskriminasi dengan sopan.'],tips:'Opsi bernilai 5 biasanya memuat dua langkah: komunikasi dan solusi.'},
+{id:'k3',sub:'TKP',judul:'TIK dan Profesionalisme',poin:['Verifikasi informasi ke sumber resmi sebelum menyebarkan. Jaga kerahasiaan kata sandi dan dokumen.','Gunakan penyimpanan dan kanal resmi instansi.','Profesional: bertanggung jawab atas kesalahan, proaktif, menolak penyimpangan, dan melapor lewat mekanisme resmi.','Nilai dasar ASN BerAKHLAK: Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif.'],tips:'Ingat BerAKHLAK sebagai kompas semua soal TKP.'},
+{id:'k4',sub:'TKP',judul:'Anti Radikalisme dan Strategi TKP',poin:['Pegang Pancasila. Tolak ajakan intoleran, ajak dialog, dan laporkan bila mengarah pada kekerasan.','Tidak ada jawaban salah mutlak di TKP, setiap opsi bernilai 1 sampai 5. Pilih yang paling konstruktif.','Strategi waktu: TKP 45 soal, sisakan sekitar 35 menit.','Hindari opsi ekstrem negatif (membalas, menyebarkan, menghindar) dan opsi pasif (diam, menunggu).'],tips:'Lebih baik menjawab semua soal TKP. Soal kosong bernilai 0.'}
+];
+const FLASH=[
+["TWK","Lambang sila 1 sampai 5?","1 Bintang\n2 Rantai\n3 Pohon beringin\n4 Kepala banteng\n5 Padi dan kapas"],
+["TWK","Kapan Pancasila lahir menurut pidato Soekarno?","1 Juni 1945 pada sidang BPUPKI"],
+["TWK","Siapa yang mengesahkan UUD 1945 dan kapan?","PPKI, 18 Agustus 1945"],
+["TWK","Pasal kedaulatan rakyat?","Pasal 1 ayat (2) UUD NRI 1945"],
+["TWK","Pasal negara hukum?","Pasal 1 ayat (3) UUD NRI 1945"],
+["TWK","Pasal HAM?","Pasal 28A sampai 28J"],
+["TWK","Pasal perekonomian dan kekeluargaan?","Pasal 33"],
+["TWK","Pasal lambang negara?","Pasal 36A"],
+["TWK","Empat pilar kebangsaan?","Pancasila, UUD NRI 1945, NKRI, Bhinneka Tunggal Ika"],
+["TWK","Tri Gatra dan Panca Gatra?","Tri Gatra: geografi, demografi, sumber kekayaan alam.\nPanca Gatra: ideologi, politik, ekonomi, sosial budaya, pertahanan keamanan."],
+["TWK","Asas pemilu?","Luber Jurdil: langsung, umum, bebas, rahasia, jujur, adil"],
+["TWK","Amandemen UUD 1945?","4 kali, tahun 1999–2002"],
+["TWK","Hari Sumpah Pemuda dan kongresnya?","28 Oktober 1928, Kongres Pemuda II"],
+["TWK","Hari Kebangkitan Nasional?","20 Mei 1908 (lahirnya Budi Utomo)"],
+["TIU","Rumus suku ke-n deret aritmatika?","Un = a + (n−1)b"],
+["TIU","Rumus suku ke-n deret geometri?","Un = a × r^(n−1)"],
+["TIU","Modus ponens?","Jika p maka q. p benar. Maka q benar."],
+["TIU","Modus tollens?","Jika p maka q. q salah. Maka p salah."],
+["TIU","Rumus kecepatan?","Kecepatan = jarak ÷ waktu\n1 km/jam = 5/18 m/s"],
+["TIU","Dua orang bekerja bersama?","1/t = 1/x + 1/y"],
+["TIU","Persen suatu bilangan?","p% dari n = p/100 × n"],
+["TIU","Perbandingan a : b dengan total T, bagian a?","a/(a+b) × T"],
+["TKP","Nilai dasar ASN BerAKHLAK?","Berorientasi pelayanan, Akuntabel, Kompeten, Harmonis, Loyal, Adaptif, Kolaboratif"],
+["TKP","Batas lapor gratifikasi?","Paling lambat 30 hari kerja sejak diterima"],
+["TKP","Tiga fungsi ASN?","Pelaksana kebijakan publik, pelayan publik, perekat dan pemersatu bangsa"],
+["TKP","Ciri jawaban TKP bernilai 5?","Proaktif, solutif, sesuai aturan, mengutamakan pelayanan dan kerja sama"],
+["TKP","Soal TKP kosong bernilai?","0. Selalu isi semua soal TKP."]
+];
+
+/* ============ router ============ */
+const NAV=[['beranda','Beranda'],['dashboard','Dashboard'],['tryout','Tryout'],['latihan','Latihan'],['materi','Materi'],['flashcard','Flashcard'],['planner','Planner'],['kalkulator','Kalkulator'],['peringkat','Peringkat'],['info','Info Kemenkum'],['diskusi','Diskusi']];
+const VIEWS={beranda:vBeranda,dashboard:vDash,tryout:vTryout,ujian:vUjian,hasil:vHasil,latihan:vLatihan,materi:vMateri,flashcard:vFlash,planner:vPlanner,kalkulator:vKalk,peringkat:vRank,info:vInfo,diskusi:vDisk};
+let cur='beranda',R=null,CUR=null,tmr=null,L=null,LS={sub:'TWK',tag:'Acak',n:10,tab:'latih'},MS='t1',F={deck:'Semua',i:0,flip:false,order:null},RF='all';
+const app=(h)=>{$('#app').innerHTML=h};
+function route(){
+  let h=(location.hash||'#beranda').slice(1);
+  if(!VIEWS[h])h='beranda';
+  if(h==='ujian'&&!R){if(S.run){R=S.run}else{location.hash='tryout';return}}
+  if(h!=='ujian')clearInterval(tmr);
+  if(h==='hasil'&&!findRes(CUR)){location.hash='dashboard';return}
+  cur=h;renderNav();VIEWS[h]();window.scrollTo(0,0);
+}
+function renderNav(){
+  const act=(cur==='ujian'||cur==='hasil')?'tryout':cur;
+  $('#menu').innerHTML=NAV.map(([k,t])=>`<a href="#${k}" class="${k===act?'on':''}" ${k===act?'aria-current="page"':''}>${t}</a>`).join('');
+  $('#userBtn').textContent=S.user?.nama?S.user.nama.split(' ')[0]:'Masuk';
+  const on=$('#menu a.on');if(on)on.scrollIntoView({inline:'center',block:'nearest'});
+}
+window.addEventListener('hashchange',route);
+const go=h=>{if(location.hash==='#'+h)route();else location.hash=h};
+
+/* ============ beranda ============ */
+const FITUR=[
+['T','Tryout SKD gaya CAT','Timer, navigasi nomor soal, tanda ragu-ragu, dan skor otomatis.','tryout'],
+['P','Pembahasan lengkap','Setiap soal punya kunci dan penjelasan, termasuk skor tiap opsi TKP.','tryout'],
+['L','Latihan per topik','Pilih subtes, topik, dan jumlah soal. Jawaban langsung dibahas.','latihan'],
+['M','Materi ringkas','Ringkasan TWK, TIU, dan TKP dengan penanda progres belajar.','materi'],
+['F','Flashcard hafalan','Kartu pasal, tanggal sejarah, rumus, dan nilai BerAKHLAK.','flashcard'],
+['D','Dashboard progres','Grafik skor, penguasaan per subtes, streak, XP, dan lencana.','dashboard'],
+['B','Buku kesalahan dan simpanan','Soal yang salah masuk otomatis. Simpan soal favorit untuk diulang.','latihan'],
+['J','Planner belajar','Jadwal mingguan otomatis dari tanggal ujian dan jam belajar Anda.','planner'],
+['K','Kalkulator skor SKD','Hitung total skor dan cek lolos atau tidak terhadap passing grade.','kalkulator'],
+['R','Peringkat simulasi','Bandingkan skor Anda dengan sebaran peserta contoh.','peringkat'],
+['I','Info seleksi Kemenkum','Tahapan seleksi, contoh jabatan, dan tips khusus.','info'],
+['Q','Forum diskusi','Tanya jawab soal dan strategi dengan sesama peserta.','diskusi']
+];
+function vBeranda(){
+  app(`
+  <section class="hero">
+    <div>
+      <span class="chip gold">Bimbel SKD CPNS Kemenkumham</span>
+      <h1 style="margin-top:12px">Latihan SKD yang terukur, <em>sampai lolos passing grade.</em></h1>
+      <p class="lead">Kerjakan tryout seperti CAT BKN, baca pembahasan tiap soal, lalu lihat subtes mana yang masih lemah. Mulai gratis tanpa instalasi.</p>
+      <div class="row"><a class="btn gold" href="#tryout">Mulai tryout gratis</a><a class="btn ghost" href="#materi">Buka materi</a></div>
+    </div>
+    <div class="panel skd">
+      <h3>Struktur SKD</h3>
+      <p class="muted small" style="margin:4px 0 10px">Skor maksimal 550. Waktu 100 menit untuk 110 soal.</p>
+      <div class="scroll-x"><table><thead><tr><th>Subtes</th><th>Soal</th><th>Skor maks</th><th>PG</th></tr></thead>
+      <tbody><tr><td><b>TWK</b></td><td class="num">30</td><td class="num">150</td><td class="num">65</td></tr>
+      <tr><td><b>TIU</b></td><td class="num">35</td><td class="num">175</td><td class="num">80</td></tr>
+      <tr><td><b>TKP</b></td><td class="num">45</td><td class="num">225</td><td class="num">166</td></tr></tbody></table></div>
+      <p class="muted small" style="margin-top:10px">PG = passing grade acuan CPNS 2024. Cek ketentuan terbaru di pengumuman resmi.</p>
+    </div>
+  </section>
+  <section class="grid g4" style="margin-top:32px">
+    <div class="stat"><div class="v num">${POOL.TWK.length+POOL.TIUH.length+POOL.TKP.length}+</div><div class="l">soal tertulis, plus soal numerik acak tanpa batas</div></div>
+    <div class="stat"><div class="v num">6</div><div class="l">paket tryout dari mini sampai lengkap</div></div>
+    <div class="stat"><div class="v num">${MATERI.length}</div><div class="l">bab materi ringkas</div></div>
+    <div class="stat"><div class="v num">${FLASH.length}</div><div class="l">kartu hafalan</div></div>
+  </section>
+  <section class="sec"><h2>Semua fitur dalam satu tempat</h2><p class="lead">Seluruh alat belajar yang biasa ada di bimbel daring, siap dipakai.</p>
+    <div class="grid g3">${FITUR.map(f=>`<a class="panel fcard" href="#${f[3]}"><span class="ic">${f[0]}</span><h3>${f[1]}</h3><p class="muted small">${f[2]}</p></a>`).join('')}</div>
+  </section>
+  <section class="sec"><h2>Cara belajar yang disarankan</h2><p class="lead">Tiga langkah yang diulang sampai skor stabil di atas passing grade.</p>
+    <div class="grid g3">
+      <div class="panel"><span class="chip">Langkah 1</span><h3 style="margin:8px 0 6px">Pahami materi</h3><p class="muted small">Baca ringkasan bab dan hafalkan dengan flashcard.</p></div>
+      <div class="panel"><span class="chip">Langkah 2</span><h3 style="margin:8px 0 6px">Latih per topik</h3><p class="muted small">Perdalam subtes terlemah di dashboard, lalu ulang soal di buku kesalahan.</p></div>
+      <div class="panel"><span class="chip">Langkah 3</span><h3 style="margin:8px 0 6px">Simulasi penuh</h3><p class="muted small">Kerjakan tryout lengkap dengan waktu nyata, lalu bedah pembahasannya.</p></div>
+    </div></section>
+  <section class="sec" id="paket"><h2>Pilih paket belajar</h2><p class="lead">Harga di bawah adalah contoh tampilan. Pembayaran belum tersedia di versi ini.</p>
+    <div class="grid g3">
+      <div class="panel price"><h3>Gratis</h3><div class="pr">Rp0</div><ul><li>Semua paket tryout</li><li>Latihan per topik</li><li>Materi dan flashcard</li><li>Dashboard progres</li></ul><button class="btn" data-act="profile">Mulai gratis</button></div>
+      <div class="panel price hot"><span class="chip gold">Terpopuler</span><h3>Premium</h3><div class="pr">Rp149.000<span class="small muted"> /bulan</span></div><ul><li>Semua fitur Gratis</li><li>Paket tryout tambahan tiap minggu</li><li>Peringkat nasional nyata</li><li>Tanya mentor</li></ul><button class="btn gold" data-act="buy" data-p="Premium">Pilih Premium</button></div>
+      <div class="panel price"><h3>Intensif</h3><div class="pr">Rp299.000<span class="small muted"> /bulan</span></div><ul><li>Semua fitur Premium</li><li>Kelas live mingguan</li><li>Evaluasi skor pribadi</li><li>Grup belajar</li></ul><button class="btn" data-act="buy" data-p="Intensif">Pilih Intensif</button></div>
+    </div></section>
+  <section class="sec"><h2>Pertanyaan umum</h2>
+    <details class="faq"><summary>Apakah soalnya sama dengan ujian asli?</summary><p>Tidak. Soal disusun orisinal mengikuti kisi-kisi TWK, TIU, dan TKP. Tujuannya melatih pola dan kecepatan.</p></details>
+    <details class="faq"><summary>Bagaimana skor TKP dihitung?</summary><p>Setiap opsi TKP bernilai 1 sampai 5. Soal kosong bernilai 0. Skor tertinggi per soal adalah 5.</p></details>
+    <details class="faq"><summary>Apakah progres saya tersimpan?</summary><p>Ya, di peramban perangkat ini. Bila Anda menghapus data peramban atau berganti perangkat, progres tidak ikut berpindah.</p></details>
+    <details class="faq"><summary>Apakah lolos SKD berarti lolos CPNS?</summary><p>Belum. Setelah SKD ada seleksi kompetensi bidang (SKB) dan peringkat akhir sesuai formasi. Lihat halaman Info Kemenkum.</p></details>
+  </section>`);
+}
+
+/* ============ profil + dashboard ============ */
+const JABATAN=['Analis Hukum','Perancang Peraturan Perundang-undangan','Penyuluh Hukum','Pemeriksa Keimigrasian','Analis Keimigrasian','Petugas Pemasyarakatan','Pembimbing Kemasyarakatan','Analis Kebijakan','Pranata Komputer','Arsiparis','Pengelola Keuangan','Lainnya'];
+function profileModal(){
+  const u=S.user||{};const d=new Date();d.setDate(d.getDate()+60);
+  modal(`<h2>${S.user?'Profil dan target':'Buat profil belajar'}</h2>
+  <p class="muted small">Data hanya disimpan di peramban ini. Tidak ada kata sandi karena belum ada server.</p>
+  <form data-form="profile" class="grid" style="gap:12px">
+    <label class="f">Nama panggilan<input name="nama" required maxlength="30" value="${esc(u.nama||'')}" id="pf-nama"></label>
+    <label class="f">Jabatan atau formasi incaran<select name="jab" id="pf-jab">${JABATAN.map(j=>`<option ${u.jab===j?'selected':''}>${j}</option>`).join('')}</select></label>
+    <label class="f">Perkiraan tanggal ujian<input type="date" name="exam" id="pf-exam" value="${u.exam||dstr(d)}"></label>
+    <div class="row"><button class="btn gold" type="submit">Simpan</button><button class="btn ghost" type="button" data-act="close">Batal</button></div>
+  </form>`);
+  setTimeout(()=>$('#pf-nama')?.focus(),30);
+}
+function pgPct(){return(S.pg.TWK+S.pg.TIU+S.pg.TKP)/550*100}
+function chartSvg(h){
+  const pts=h.slice(0,12).reverse();
+  if(!pts.length)return'<p class="muted">Belum ada data. Selesaikan satu tryout untuk melihat grafik.</p>';
+  const W=640,H=230,Lm=40,Rm=14,T=14,B=30,iw=W-Lm-Rm,ih=H-T-B;
+  const x=i=>Lm+(pts.length===1?iw/2:i*iw/(pts.length-1)),y=v=>T+ih-(v/100)*ih;
+  const grid=[0,25,50,75,100].map(v=>`<line class="gl" x1="${Lm}" x2="${W-Rm}" y1="${y(v)}" y2="${y(v)}"/><text x="${Lm-6}" y="${y(v)+4}" text-anchor="end">${v}%</text>`).join('');
+  const line=pts.map((p,i)=>`${i?'L':'M'}${x(i)},${y(p.pct)}`).join(' ');
+  const dots=pts.map((p,i)=>`<circle class="dt" cx="${x(i)}" cy="${y(p.pct)}" r="5"><title>${esc(p.paket)}: ${p.total} dari ${p.max}</title></circle>`).join('');
+  const lab=pts.map((p,i)=>`<text x="${x(i)}" y="${H-10}" text-anchor="middle">${new Date(p.ts).getDate()}/${new Date(p.ts).getMonth()+1}</text>`).join('');
+  const last=pts[pts.length-1];
+  return`<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="Grafik skor tryout terakhir dalam persen dari skor maksimum">${grid}<line class="pgl" x1="${Lm}" x2="${W-Rm}" y1="${y(pgPct())}" y2="${y(pgPct())}"/><text x="${W-Rm}" y="${y(pgPct())-5}" text-anchor="end">Passing grade ${pgPct().toFixed(0)}%</text><path class="ln" d="${line}"/>${dots}<text x="${x(pts.length-1)}" y="${y(last.pct)-10}" text-anchor="middle" style="fill:var(--ink);font-weight:700">${last.total}</text>${lab}</svg>`;
+}
+const BADGES=[
+{t:'Langkah pertama',d:'Selesaikan 1 tryout',i:'1',ok:()=>S.hist.length>=1},
+{t:'Lolos passing grade',d:'Lulus semua subtes di tryout lengkap',i:'✓',ok:()=>S.hist.some(h=>h.full&&h.lolos)},
+{t:'Skor 400+',d:'Skor 400 ke atas di tryout lengkap',i:'4',ok:()=>S.hist.some(h=>h.full&&h.total>=400)},
+{t:'Konsisten',d:'Belajar 3 hari berturut-turut',i:'3',ok:()=>streak()>=3},
+{t:'100 soal',d:'Kerjakan 100 soal',i:'C',ok:()=>S.cnt>=100},
+{t:'Pembaca setia',d:'Selesaikan 5 bab materi',i:'M',ok:()=>Object.keys(S.done).length>=5}
+];
+function vDash(){
+  const h=S.hist,best=h.length?Math.max(...h.map(x=>x.pct)):null,last3=h.slice(0,3);
+  const avg=last3.length?Math.round(last3.reduce((a,b)=>a+b.pct,0)/last3.length):null;
+  let days='–';if(S.user?.exam){const d=Math.ceil((new Date(S.user.exam+'T00:00:00')-new Date(todayStr()+'T00:00:00'))/864e5);days=d>=0?d:'lewat'}
+  const subs=['TWK','TIU','TKP'];const ms=subs.map(s=>[s,mastery(s)]);const known=ms.filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);
+  const rec=known.length?`Fokus berikutnya: <b>${known[0][0]}</b>, penguasaan baru ${Math.round(known[0][1]*100)}%. Buka <a href="#latihan"><u>Latihan</u></a> atau <a href="#materi"><u>Materi</u></a> untuk subtes ini.`:'Mulai dengan satu Mini Tryout agar Anda tahu subtes mana yang perlu didahulukan.';
+  const mdone=Object.keys(S.done).length;
+  app(`
+  <div class="row between" style="margin-bottom:18px"><div><h1 style="font-size:clamp(26px,4vw,38px)">Halo, ${esc(S.user?.nama||'Peserta')}</h1><p class="muted">${S.user?esc(S.user.jab)+' · target ujian '+(S.user.exam?fmtDate(S.user.exam):'belum diatur'):'Lengkapi profil untuk menghitung hitung mundur ujian.'}</p></div>
+  <div class="row"><button class="btn ghost" data-act="profile">${S.user?'Ubah profil':'Buat profil'}</button><a class="btn gold" href="#tryout">Mulai tryout</a></div></div>
+  <div class="grid g4">
+    <div class="stat"><div class="v num">${h.length}</div><div class="l">Tryout selesai</div></div>
+    <div class="stat"><div class="v num">${best==null?'–':Math.round(best)+'%'}</div><div class="l">Skor terbaik (dari maksimum)</div></div>
+    <div class="stat"><div class="v num">${avg==null?'–':avg+'%'}</div><div class="l">Rata-rata 3 tryout terakhir</div></div>
+    <div class="stat"><div class="v num">${days}</div><div class="l">Hari menuju ujian</div></div>
+  </div>
+  <div class="grid g2" style="margin-top:16px;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+    <div class="panel"><h3>Grafik skor tryout</h3><p class="muted small" style="margin-bottom:8px">Skor dalam persen dari maksimum, 12 tryout terakhir.</p>${chartSvg(h)}</div>
+    <div class="panel"><h3>Penguasaan subtes</h3><div class="grid" style="gap:14px;margin-top:12px">${ms.map(([s,v])=>`<div><div class="row between small"><b>${s}</b><span class="muted num">${v==null?'belum ada data':Math.round(v*100)+'%'}</span></div><div class="bar"><i style="width:${v==null?0:Math.round(v*100)}%"></i></div></div>`).join('')}</div><p class="note" style="margin-top:16px">${rec}</p></div>
+  </div>
+  <div class="grid g3" style="margin-top:16px">
+    <div class="panel"><h3>Level ${level()}</h3><div class="bar" style="margin:10px 0 6px"><i style="width:${(S.xp%200)/2}%"></i></div><p class="muted small num">${S.xp} XP · ${200-(S.xp%200)} XP ke level berikutnya</p><p class="small" style="margin-top:10px"><b>Streak:</b> ${streak()} hari · <b>Soal dikerjakan:</b> ${S.cnt}</p></div>
+    <div class="panel"><h3>Progres materi</h3><div class="bar" style="margin:10px 0 6px"><i style="width:${Math.round(mdone/MATERI.length*100)}%"></i></div><p class="muted small num">${mdone} dari ${MATERI.length} bab selesai</p><a class="btn ghost sm" style="margin-top:10px" href="#materi">Lanjut belajar</a></div>
+    <div class="panel"><h3>Buku kesalahan</h3><p class="big num" style="margin:8px 0 4px;font-size:40px">${S.wrong.length}</p><p class="muted small">soal menunggu diulang</p><a class="btn ghost sm" style="margin-top:10px" href="#latihan" data-act="tab" data-t="salah">Ulangi sekarang</a></div>
+  </div>
+  <section class="sec" style="margin-top:28px"><h2>Lencana</h2><div class="grid g3" style="margin-top:12px">${BADGES.map(b=>`<div class="badge ${b.ok()?'':'off'}"><span class="bi">${b.i}</span><div><b>${b.t}</b><div class="muted small">${b.d}</div></div></div>`).join('')}</div></section>
+  <section class="sec"><h2>Riwayat tryout</h2>${h.length?`<div class="panel scroll-x" style="margin-top:12px;padding:8px"><table><thead><tr><th>Tanggal</th><th>Paket</th><th>TWK</th><th>TIU</th><th>TKP</th><th>Total</th><th>Status</th><th></th></tr></thead><tbody>${h.map(x=>`<tr><td>${fmtDate(x.ts)}</td><td>${esc(x.paket)}</td><td class="num">${x.sc.TWK}</td><td class="num">${x.sc.TIU}</td><td class="num">${x.sc.TKP}</td><td class="num"><b>${x.total}</b>/${x.max}</td><td>${x.lolos?'<span class="chip good">Lolos PG</span>':'<span class="chip bad">Belum PG</span>'}</td><td>${x.items?`<button class="btn ghost sm" data-act="openres" data-id="${x.id}">Pembahasan</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<p class="muted" style="margin-top:10px">Belum ada riwayat.</p>'}</section>`);
+}
+
+/* ============ tryout ============ */
+function vTryout(){
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Tryout SKD</h1><p class="muted" style="margin:6px 0 18px;max-width:62ch">Kerjakan dengan timer. Anda dapat berpindah soal bebas, menandai ragu-ragu, dan menyelesaikan kapan saja. Semua paket terbuka.</p>
+  ${S.run?`<div class="note" style="margin-bottom:16px"><div class="row between"><span>Ada ujian yang belum selesai: <b>${esc(S.run.p.nama)}</b>.</span><span class="row"><button class="btn gold sm" data-act="resume">Lanjutkan</button><button class="btn ghost sm" data-act="dropRun">Buang</button></span></div></div>`:''}
+  <div class="grid g3">${PAKET.map(p=>{const tot=p.n[0]+p.n[1]+p.n[2];const hs=S.hist.filter(h=>h.pid===p.id);const b=hs.length?Math.max(...hs.map(h=>h.total)):null;
+  return`<div class="panel" style="display:grid;gap:10px"><div class="row between"><span class="chip ${tot===110?'gold':''}">${tot===110?'Lengkap':tot===55?'Setengah':'Mini'}</span>${b!=null?`<span class="chip good">Terbaik ${b}</span>`:''}</div><h3>${p.nama}</h3><p class="muted small">${p.ket}</p><p class="small num">${tot} soal · ${p.min} menit<br>TWK ${p.n[0]} · TIU ${p.n[1]} · TKP ${p.n[2]}</p><button class="btn" data-act="start" data-id="${p.id}">Mulai</button></div>`}).join('')}</div>`);
+}
+function startPaket(id){
+  const p=PAKET.find(x=>x.id===id);
+  R={p,qs:build(p),ans:{},ragu:{},i:0,start:Date.now(),end:Date.now()+p.min*60000};
+  S.run=R;save();location.hash='ujian';
+}
+function vUjian(){
+  renderExam();
+  clearInterval(tmr);tickTimer();tmr=setInterval(tickTimer,1000);
+}
+function tickTimer(){
+  if(!R){clearInterval(tmr);return}
+  const left=(R.end-Date.now())/1000;const t=$('#timer');
+  if(t){t.textContent=mmss(left);t.classList.toggle('low',left<300)}
+  if(left<=0){clearInterval(tmr);toast('Waktu habis. Jawaban dikumpulkan otomatis.');finish()}
+}
+function renderExam(){
+  const q=R.qs[R.i];
+  const nums=R.qs.map((_,k)=>`<button data-act="goto" data-i="${k}" class="${R.ans[k]!=null?'a':''} ${R.ragu[k]?'r':''} ${k===R.i?'c':''}" aria-label="Soal ${k+1}">${k+1}</button>`).join('');
+  const answered=Object.keys(R.ans).length;
+  app(`<div class="row between" style="margin-bottom:14px"><h2 style="font-size:22px">${esc(R.p.nama)}</h2><span class="muted small num">${answered} dari ${R.qs.length} terjawab</span></div>
+  <div class="exam"><section class="panel">
+    <div class="qmeta"><span class="chip gold">${q.sub}</span><span class="muted small">${esc(q.tag)}</span><span class="muted small num" style="margin-left:auto">Soal ${R.i+1} dari ${R.qs.length}</span></div>
+    <p class="qtext">${esc(q.q)}</p>
+    <div class="opts">${q.o.map((o,k)=>`<button class="opt ${R.ans[R.i]===k?'sel':''}" data-act="pick" data-k="${k}"><b>${'ABCDE'[k]}</b><span>${esc(o)}</span></button>`).join('')}</div>
+    <div class="qnav"><button class="btn ghost" data-act="prev" ${R.i===0?'disabled':''}>Sebelumnya</button>
+      <span class="row"><label class="chk"><input type="checkbox" data-act="ragu" ${R.ragu[R.i]?'checked':''}> Ragu-ragu</label><button class="btn ghost sm" data-act="clear">Hapus jawaban</button></span>
+      <button class="btn" data-act="next" ${R.i===R.qs.length-1?'disabled':''}>Berikutnya</button></div>
+    <p class="muted small" style="margin-top:12px">Pintasan keyboard: tombol A sampai E memilih jawaban, panah kiri dan kanan berpindah soal.</p>
+  </section>
+  <aside class="side"><div class="panel"><div class="muted small" style="text-align:center">Sisa waktu</div><div class="timer" id="timer">${mmss((R.end-Date.now())/1000)}</div></div>
+  <div class="panel"><div class="ngrid">${nums}</div><div class="legend" style="margin-top:12px"><span><i style="background:var(--navy)"></i>Terjawab</span><span><i style="border-color:var(--warn)"></i>Ragu</span><span><i></i>Kosong</span></div></div>
+  <button class="btn gold" data-act="finishAsk">Selesaikan ujian</button></aside></div>`);
+}
+function setI(i){R.i=Math.max(0,Math.min(R.qs.length-1,i));S.run=R;save();renderExam();window.scrollTo(0,0)}
+function finish(){
+  if(!R)return;clearInterval(tmr);closeModal();
+  const p=R.p;
+  const items=R.qs.map((q,i)=>({...q,ua:R.ans[i]??null,rg:!!R.ragu[i]}));
+  const sc={TWK:0,TIU:0,TKP:0},mx={TWK:0,TIU:0,TKP:0},cnt={TWK:0,TIU:0,TKP:0};let benar=0,salah=0,kosong=0;
+  items.forEach(it=>{mx[it.sub]+=5;cnt[it.sub]++;const s=itemScore(it);sc[it.sub]+=s;if(it.ua==null)kosong++;else if(it.sub==='TKP'?s>=4:s===5)benar++;else salah++});
+  const pg={};['TWK','TIU','TKP'].forEach(k=>pg[k]=Math.round(S.pg[k]*mx[k]/FULLMAX[k]));
+  const total=sc.TWK+sc.TIU+sc.TKP,max=mx.TWK+mx.TIU+mx.TKP;
+  const full=cnt.TWK===30&&cnt.TIU===35&&cnt.TKP===45;
+  const lolos=['TWK','TIU','TKP'].every(k=>sc[k]>=pg[k]);
+  const res={id:Date.now(),ts:Date.now(),pid:p.id,paket:p.nama,sc,mx,pg,total,max,pct:total/max*100,benar,salah,kosong,full,lolos,dur:Math.min(Math.round((Date.now()-R.start)/1000),p.min*60),items};
+  S.hist.unshift(res);S.hist.forEach((h,i)=>{if(i>=8)delete h.items});
+  ['TWK','TIU','TKP'].forEach(k=>{S.stat[k].p+=sc[k];S.stat[k].m+=mx[k]});S.cnt+=items.length;
+  items.forEach(it=>{const bad=it.ua==null||(it.sub==='TKP'?+it.s[it.ua]<=3:it.ua!==it.a);if(bad)addWrong(it)});
+  addXP(20+Math.round(total/8));
+  S.run=null;R=null;CUR=res.id;RF='all';save();location.hash='hasil';
+}
+function addWrong(it){if(S.wrong.some(w=>w.id===it.id))return;const{ua,rg,...q}=it;S.wrong.unshift(q);S.wrong=S.wrong.slice(0,80)}
+const findRes=id=>S.hist.find(h=>h.id===id);
+function explanationPanel(it){
+  const key=it.sub==='TKP'?null:it.o[it.a];
+  const intro=it.sub==='TKP'
+    ? `Soal ini mengukur sikap pada aspek ${it.tag}. Penilaian TKP melihat kualitas tindakan, bukan sekadar niat. Utamakan tindakan yang menyelesaikan masalah, menjaga aturan, menghormati pihak terkait, dan menindaklanjuti hasil.`
+    : `Fokus pertanyaan: ${it.tag}. Baca kata kunci pada soal, tentukan konsep yang diminta, lalu cocokkan dengan pilihan yang paling tepat. Kunci jawaban adalah ${'ABCDE'[it.a]} — ${key}.`;
+  const options=it.o.map((o,k)=>{
+    if(it.sub==='TKP'){
+      const v=Number(it.s[k]);
+      const why=v===5?'Pilihan paling kuat: menunjukkan tindakan aktif, tepat sasaran, bertanggung jawab, serta mempertimbangkan prosedur dan dampak.':v===4?'Pilihan cukup baik, tetapi masih memiliki keterbatasan dibanding tindakan terbaik—misalnya tindak lanjut, inisiatif, atau pelibatan pihak terkait belum selengkap opsi bernilai tertinggi.':v===3?'Pilihan berada di tingkat sedang: ada unsur yang dapat diterima, tetapi responsnya cenderung terbatas, kurang proaktif, atau belum menuntaskan akar masalah.':v===2?'Pilihan kurang efektif karena cenderung pasif, mengalihkan tanggung jawab, atau belum memberi penyelesaian yang memadai.':'Pilihan paling lemah karena berisiko mengabaikan masalah, melanggar prinsip kerja, atau menimbulkan dampak negatif.';
+      return `<div class="ex" style="margin-top:8px"><b>Opsi ${'ABCDE'[k]} · skor ${v}/5</b><p>${esc(o)}</p><p>${why}</p></div>`;
+    }
+    if(k===it.a) return `<div class="ex" style="margin-top:8px;border-left:3px solid var(--good)"><b>Opsi ${'ABCDE'[k]} — tepat</b><p>${esc(o)}</p><p>Opsi ini paling langsung menjawab inti pertanyaan dan sesuai dengan konsep yang diuji. ${esc(it.e)}</p></div>`;
+    const ua=k===it.ua;
+    return `<div class="ex" style="margin-top:8px"><b>Opsi ${'ABCDE'[k]}${ua?' — pilihan Anda':''} — tidak tepat</b><p>${esc(o)}</p><p>Opsi ini tidak menjadi jawaban terbaik karena tidak memenuhi fokus yang diminta dalam soal. Bandingkan kembali kata kunci pertanyaan dengan konsep pada jawaban benar; jangan memilih hanya karena opsi ini masih berkaitan dengan topik secara umum.</p></div>`;
+  }).join('');
+  const method=it.sub==='TIU'?'Strategi TIU: identifikasi jenis soal terlebih dahulu (verbal, logika, numerik, atau figural). Tuliskan hubungan/pola yang diketahui, kerjakan secara berurutan, lalu uji apakah hasilnya benar-benar memenuhi seluruh informasi soal.':it.sub==='TWK'?'Strategi TWK: kenali kata kunci, kaitkan dengan dasar negara, konstitusi, sejarah, atau nilai kebangsaan yang relevan. Bedakan fakta yang mirip berdasarkan tanggal, lembaga, pasal, dan kewenangannya.':'Strategi TKP: pilih respons yang berorientasi pelayanan, akuntabel, kompeten, harmonis, loyal pada konstitusi, adaptif, dan kolaboratif. Hindari tindakan ekstrem, pasif, atau yang melanggar prosedur.';
+  return `<section style="margin-top:14px"><h4>Uraian konsep dan penalaran</h4><p>${esc(intro)}</p><p><b>Dasar pembahasan:</b> ${esc(it.e)}</p><h4 style="margin-top:12px">Analisis setiap pilihan</h4>${options}<div class="ex" style="margin-top:12px"><b>Strategi mengerjakan</b><p>${method}</p></div></section>`;
+}
+function reviewItem(it,n){
+  const s=itemScore(it);const st=it.ua==null?'empty':(it.sub==='TKP'?(s===5?'ok':'part'):(s===5?'ok':'bad'));
+  const lbl={ok:['good','Benar'],bad:['bad','Salah'],empty:['','Kosong'],part:['warn','Kurang optimal']}[st];
+  const saved=S.bk.some(b=>b.id===it.id);
+  const opts=it.o.map((o,k)=>{
+    let cls='';let tail='';
+    if(it.sub==='TKP'){tail=`<em>+${it.s[k]}</em>`;if(it.s[k]==='5')cls='c';else if(k===it.ua)cls='w'}
+    else{if(k===it.a){cls='c';tail='<em>Kunci</em>'}else if(k===it.ua){cls='w';tail='<em>Jawaban Anda</em>'}}
+    if(it.sub==='TKP'&&k===it.ua)tail=`<em>Pilihan Anda +${it.s[k]}</em>`;
+    return`<li class="${cls}"><b>${'ABCDE'[k]}</b><span>${esc(o)}</span>${tail}</li>`}).join('');
+  return`<article class="rv ${st}"><div class="row between"><span class="row"><b>No. ${n}</b><span class="chip">${it.sub}</span><span class="muted small">${esc(it.tag)}</span><span class="chip ${lbl[0]}">${lbl[1]}</span>${it.rg?'<span class="chip warn">Ragu</span>':''}</span><button class="btn ghost sm" data-act="bk" data-id="${esc(it.id)}">${saved?'Hapus simpanan':'Simpan soal'}</button></div><p style="white-space:pre-line">${esc(it.q)}</p><ul class="ro">${opts}</ul><div class="ex"><b>Ringkasan kunci.</b> ${esc(it.e)}</div>${explanationPanel(it)}</article>`;
+}
+function vHasil(){
+  const r=findRes(CUR);
+  const subs=['TWK','TIU','TKP'];
+  const items=r.items||[];
+  const shown=items.map((it,i)=>[it,i+1]).filter(([it])=>{
+    const s=itemScore(it);const st=it.ua==null?'empty':(s===5?'ok':'bad');
+    return RF==='all'||(RF==='salah'&&st==='bad')||(RF==='kosong'&&st==='empty')||(RF==='ragu'&&it.rg)||(RF==='ok'&&st==='ok')});
+  const m=Math.floor(r.dur/60);
+  app(`<div class="row between" style="margin-bottom:16px"><div><span class="chip ${r.lolos?'good':'bad'}">${r.lolos?'Lolos passing grade':'Belum lolos passing grade'}</span><h1 style="font-size:clamp(26px,4vw,38px);margin-top:8px">Hasil ${esc(r.paket)}</h1><p class="muted small">${fmtDate(r.ts)} · waktu ${m} menit ${r.dur%60} detik${r.full?'':' · passing grade disesuaikan dengan jumlah soal'}</p></div><div class="row"><button class="btn ghost" data-act="start" data-id="${r.pid}">Ulangi paket</button><a class="btn" href="#dashboard">Dashboard</a></div></div>
+  <div class="grid g4"><div class="panel" style="grid-column:span 1"><div class="muted small">Skor total</div><div class="big num">${r.total}</div><div class="muted small num">dari ${r.max}</div></div>
+  ${subs.map(k=>`<div class="panel"><div class="row between"><b>${k}</b><span class="chip ${r.sc[k]>=r.pg[k]?'good':'bad'}">${r.sc[k]>=r.pg[k]?'Lulus':'Kurang'}</span></div><div class="num" style="font-family:var(--font-d);font-size:30px;font-weight:800;margin:6px 0">${r.sc[k]}<span class="muted small" style="font-family:var(--font-b);font-weight:500"> / ${r.mx[k]}</span></div><div class="bar"><i style="width:${r.sc[k]/r.mx[k]*100}%"></i><b style="left:${r.pg[k]/r.mx[k]*100}%"></b></div><p class="muted small" style="margin-top:6px">Passing grade ${r.pg[k]}${r.sc[k]<r.pg[k]?` · kurang ${r.pg[k]-r.sc[k]}`:''}</p></div>`).join('')}</div>
+  <div class="row" style="margin:16px 0"><span class="chip good">Benar ${r.benar}</span><span class="chip bad">Salah ${r.salah}</span><span class="chip">Kosong ${r.kosong}</span><span class="muted small">Soal salah dan kosong sudah masuk Buku Kesalahan.</span></div>
+  <section class="sec" style="margin-top:28px"><div class="row between"><h2>Pembahasan</h2><div class="seg" role="group" aria-label="Filter">${[['all','Semua'],['salah','Salah'],['kosong','Kosong'],['ragu','Ragu'],['ok','Benar']].map(([k,t])=>`<button class="${RF===k?'on':''}" data-act="rf" data-k="${k}">${t}</button>`).join('')}</div></div>
+  <div class="grid" style="margin-top:14px">${items.length?(shown.length?shown.map(([it,n])=>reviewItem(it,n)).join(''):'<p class="muted">Tidak ada soal pada filter ini.</p>'):'<p class="muted">Detail pembahasan hanya disimpan untuk 8 tryout terakhir.</p>'}</div></section>`);
+}
+
+/* ============ latihan ============ */
+function topics(sub){
+  if(sub==='TWK')return[...new Set(POOL.TWK.map(x=>x.tag))];
+  if(sub==='TKP')return[...new Set(POOL.TKP.map(x=>x.tag))];
+  return[...new Set(POOL.TIUH.map(x=>x.tag)),...Object.values(TG)];
+}
+function makeLatihan(sub,tag,n){
+  let p;
+  if(sub==='TIU'){
+    if(Object.values(TG).includes(tag))p=genTIU(Date.now()%100000,n,tag);
+    else{p=POOL.TIUH.concat(genTIU(Date.now()%100000,30));if(tag!=='Acak')p=p.filter(x=>x.tag===tag)}
+  }else{p=POOL[sub];if(tag!=='Acak')p=p.filter(x=>x.tag===tag)}
+  return shuf(p).slice(0,n).map(x=>({...x}));
+}
+function vLatihan(){
+  if(L){renderLatihan();return}
+  const tab=LS.tab;
+  const head=`<h1 style="font-size:clamp(26px,4vw,38px)">Latihan soal</h1><p class="muted" style="margin:6px 0 16px">Jawaban langsung dibahas. Cocok untuk memperdalam satu topik.</p>
+  <div class="seg" style="margin-bottom:18px" role="tablist">${[['latih','Latihan baru'],['simpan','Tersimpan ('+S.bk.length+')'],['salah','Buku kesalahan ('+S.wrong.length+')']].map(([k,t])=>`<button class="${tab===k?'on':''}" data-act="tab" data-t="${k}">${t}</button>`).join('')}</div>`;
+  if(tab==='latih'){
+    app(head+`<div class="panel" style="display:grid;gap:16px;max-width:640px">
+      <div><div class="small" style="font-weight:600;margin-bottom:6px">Subtes</div><div class="seg">${['TWK','TIU','TKP'].map(s=>`<button class="${LS.sub===s?'on':''}" data-act="lsub" data-s="${s}">${s}</button>`).join('')}</div></div>
+      <label class="f">Topik<select id="ltag">${['Acak',...topics(LS.sub)].map(t=>`<option ${LS.tag===t?'selected':''}>${esc(t)}</option>`).join('')}</select></label>
+      <label class="f">Jumlah soal<select id="ln">${[5,10,20].map(n=>`<option ${LS.n===n?'selected':''}>${n}</option>`).join('')}</select></label>
+      <button class="btn gold" data-act="lstart" style="justify-self:start">Mulai latihan</button></div>`);
+  }else{
+    const list=tab==='simpan'?S.bk:S.wrong;
+    app(head+(list.length?`<div class="row" style="margin-bottom:14px"><button class="btn gold" data-act="lreplay" data-t="${tab}">Latih ${list.length} soal ini</button>${tab==='salah'?'<button class="btn ghost" data-act="clearWrong">Kosongkan</button>':''}</div><div class="grid">${list.map(q=>`<article class="rv"><div class="row between"><span class="row"><span class="chip">${q.sub}</span><span class="muted small">${esc(q.tag)}</span></span><button class="btn ghost sm" data-act="${tab==='simpan'?'bk':'delwrong'}" data-id="${esc(q.id)}">Hapus</button></div><p style="white-space:pre-line">${esc(q.q)}</p></article>`).join('')}</div>`:`<p class="muted">${tab==='simpan'?'Belum ada soal tersimpan. Tekan Simpan soal saat membahas.':'Belum ada soal salah. Soal yang salah atau kosong di tryout dan latihan akan muncul di sini.'}</p>`));
+  }
+}
+function renderLatihan(){
+  if(L.i>=L.qs.length){
+    const pts=L.qs.reduce((a,q,i)=>a+(L.ans[i]==null?0:(q.sub==='TKP'?+q.s[L.ans[i]]:(L.ans[i]===q.a?5:0))),0),mx=L.qs.length*5;
+    app(`<div class="panel" style="max-width:560px;display:grid;gap:12px"><span class="chip gold">Latihan selesai</span><div class="big num">${Math.round(pts/mx*100)}%</div><p class="muted">${pts} dari ${mx} poin pada ${L.qs.length} soal.</p><div class="row"><button class="btn gold" data-act="lagain">Latihan lagi</button><button class="btn ghost" data-act="lexit">Kembali</button></div></div>`);return;
+  }
+  const q=L.qs[L.i],ua=L.ans[L.i],lock=ua!=null;
+  const opts=q.o.map((o,k)=>{let c='';let t='';
+    if(lock){if(q.sub==='TKP'){t=`<em style="margin-left:auto;font-weight:700">+${q.s[k]}</em>`;if(q.s[k]==='5')c='ok';else if(k===ua)c='no'}else{if(k===q.a)c='ok';else if(k===ua)c='no'}}
+    return`<button class="opt ${c}" data-act="lpick" data-k="${k}" ${lock?'disabled':''}><b>${'ABCDE'[k]}</b><span>${esc(o)}</span>${t}</button>`}).join('');
+  const sc=lock?(q.sub==='TKP'?+q.s[ua]:(ua===q.a?5:0)):0;
+  const saved=S.bk.some(b=>b.id===q.id);
+  app(`<div class="row between" style="margin-bottom:12px"><h2 style="font-size:22px">Latihan ${LS.sub}</h2><span class="muted small num">Soal ${L.i+1} dari ${L.qs.length}</span></div>
+  <section class="panel" style="max-width:820px"><div class="qmeta"><span class="chip gold">${q.sub}</span><span class="muted small">${esc(q.tag)}</span></div><p class="qtext">${esc(q.q)}</p><div class="opts">${opts}</div>
+  ${lock?`<div class="ex" style="margin-top:14px"><b>${q.sub==='TKP'?`Skor Anda ${sc} dari 5.`:(sc===5?'Benar.':'Belum tepat.')}</b> ${esc(q.e)}</div>
+  <div class="qnav"><button class="btn ghost sm" data-act="lbk">${saved?'Hapus simpanan':'Simpan soal'}</button><button class="btn" data-act="lnext">${L.i===L.qs.length-1?'Lihat hasil':'Soal berikutnya'}</button></div>`:`<div class="qnav"><button class="btn ghost sm" data-act="lexit">Berhenti</button><span class="muted small">Pilih satu jawaban</span></div>`}</section>`);
+}
+
+/* ============ materi ============ */
+function vMateri(){
+  const m=MATERI.find(x=>x.id===MS)||MATERI[0];const done=Object.keys(S.done).length;
+  const grp=['TWK','TIU','TKP'].map(s=>`<h4>${{TWK:'Tes Wawasan Kebangsaan',TIU:'Tes Intelegensia Umum',TKP:'Tes Karakteristik Pribadi'}[s]}</h4>`+MATERI.filter(x=>x.sub===s).map(x=>`<button class="${x.id===m.id?'on':''}" data-act="mat" data-id="${x.id}"><span class="tick ${S.done[x.id]?'d':''}">${S.done[x.id]?'✓':''}</span>${x.judul}</button>`).join('')).join('');
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Materi belajar</h1><p class="muted" style="margin:6px 0 16px">${done} dari ${MATERI.length} bab selesai.</p>
+  <div class="mat"><nav class="panel mlist" aria-label="Daftar bab">${grp}</nav>
+  <article class="panel prose"><span class="chip gold">${m.sub}</span><h2 style="margin:8px 0 4px">${m.judul}</h2><ul>${m.poin.map(p=>`<li>${p}</li>`).join('')}</ul><div class="note"><b>Tips.</b> ${m.tips}</div>
+  <div class="row" style="margin-top:18px"><button class="btn ${S.done[m.id]?'ghost':'gold'}" data-act="done" data-id="${m.id}">${S.done[m.id]?'Tandai belum selesai':'Tandai selesai'}</button><button class="btn ghost" data-act="mlatih" data-s="${m.sub}">Latihan ${m.sub}</button></div></article></div>`);
+}
+
+/* ============ flashcard ============ */
+function fcList(){return FLASH.map((c,i)=>({id:'f'+i,sub:c[0],q:c[1],a:c[2]})).filter(c=>F.deck==='Semua'||c.sub===F.deck)}
+function vFlash(){
+  const list=fcList();if(!F.order||F.order.length!==list.length)F.order=list.map((_,i)=>i);
+  F.i=Math.min(F.i,list.length-1);
+  const c=list[F.order[F.i]];const known=list.filter(x=>S.fc[x.id]).length;
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Flashcard</h1><p class="muted" style="margin:6px 0 16px">Klik kartu untuk membalik. Tandai Hafal agar kartu tercatat.</p>
+  <div class="row between" style="margin-bottom:14px"><div class="seg">${['Semua','TWK','TIU','TKP'].map(d=>`<button class="${F.deck===d?'on':''}" data-act="fdeck" data-d="${d}">${d}</button>`).join('')}</div><span class="muted small num">Hafal ${known} dari ${list.length}</span></div>
+  <div style="max-width:640px"><div class="chip" style="margin-bottom:8px">${c.sub} · kartu ${F.i+1} dari ${list.length} ${S.fc[c.id]?'· hafal':''}</div>
+  <div class="flash ${F.flip?'back':''}" data-act="fflip" tabindex="0" role="button" aria-label="Balik kartu">${esc(F.flip?c.a:c.q)}</div>
+  <div class="row between" style="margin-top:14px"><button class="btn ghost" data-act="fprev">Sebelumnya</button><span class="row"><button class="btn ghost" data-act="fnot">Ulangi</button><button class="btn gold" data-act="fknow">Hafal</button></span><button class="btn ghost" data-act="fnext">Berikutnya</button></div>
+  <button class="btn ghost sm" style="margin-top:12px" data-act="fshuf">Acak urutan</button></div>`);
+}
+
+/* ============ planner ============ */
+function vPlanner(){
+  const u=S.user||{};const d0=new Date();d0.setDate(d0.getDate()+60);
+  const exam=u.exam||dstr(d0);const hrs=u.hrs||2;
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Planner belajar</h1><p class="muted" style="margin:6px 0 16px">Masukkan tanggal ujian dan jam belajar per hari untuk mendapat jadwal mingguan.</p>
+  <form class="panel row" data-form="plan" style="align-items:flex-end;max-width:640px"><label class="f" style="flex:1;min-width:160px">Tanggal ujian<input type="date" name="exam" value="${exam}" required></label><label class="f" style="width:150px">Jam belajar per hari<input type="number" name="hrs" min="1" max="10" step="0.5" value="${hrs}"></label><button class="btn gold" type="submit">Buat jadwal</button></form>
+  <div id="planOut" style="margin-top:20px">${planHtml(exam,hrs)}</div>`);
+}
+function planHtml(exam,hrs){
+  const start=new Date(todayStr()+'T00:00:00'),end=new Date(exam+'T00:00:00');
+  const days=Math.ceil((end-start)/864e5);
+  if(days<=0)return'<p class="note">Tanggal ujian sudah lewat atau hari ini. Pilih tanggal yang akan datang.</p>';
+  if(days<7)return`<p class="note">Waktu tinggal ${days} hari. Fokus pada tryout lengkap harian dan ulangi buku kesalahan.</p>`;
+  const weeks=Math.ceil(days/7);const f1=Math.max(1,Math.round(weeks*.4)),f2=Math.max(1,Math.round(weeks*.35)),f3=Math.max(1,weeks-f1-f2);
+  const known=['TWK','TIU','TKP'].map(s=>[s,mastery(s)]).filter(x=>x[1]!=null).sort((a,b)=>a[1]-b[1]);
+  const order=['TWK','TIU','TKP'];const weak=known.length?known[0][0]:null;
+  const perDay=Math.round(hrs*15);
+  const rows=[];
+  for(let w=0;w<weeks;w++){
+    const a=new Date(start);a.setDate(a.getDate()+w*7);const b=new Date(Math.min(end,new Date(a.getTime()+6*864e5)));
+    let fase,fokus,tryout;
+    if(w<f1){fase='Fondasi';const s=order[w%3];fokus=`Materi ${s} lalu flashcard${weak&&w%3===0?'. Beri porsi ekstra untuk '+weak:''}`;tryout=w===f1-1?'1 mini':'–'}
+    else if(w<f1+f2){fase='Latihan topik';const s=weak&&(w-f1)%2===0?weak:order[(w-f1)%3];fokus=`Latihan topik ${s} dan ulang buku kesalahan`;tryout='1 setengah'}
+    else{fase='Simulasi';fokus='Tryout lengkap, bedah pembahasan, ulang buku kesalahan';tryout=w===weeks-1?'1 lengkap + ringan':'2 lengkap'}
+    rows.push(`<tr><td class="num">${w+1}</td><td class="num">${fmtDate(a)} – ${fmtDate(b)}</td><td><span class="chip">${fase}</span></td><td>${fokus}</td><td class="num">${perDay}</td><td>${tryout}</td></tr>`);
+  }
+  return`<p class="note" style="margin-bottom:14px">${days} hari lagi (${weeks} minggu). Pembagian fase: ${f1} minggu fondasi, ${f2} minggu latihan topik, ${f3} minggu simulasi. Target ${perDay} soal per hari.</p><div class="panel scroll-x" style="padding:8px"><table><thead><tr><th>Minggu</th><th>Tanggal</th><th>Fase</th><th>Fokus</th><th>Soal/hari</th><th>Tryout</th></tr></thead><tbody>${rows.join('')}</tbody></table></div>`;
+}
+
+/* ============ kalkulator ============ */
+function vKalk(){
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Kalkulator skor SKD</h1><p class="muted" style="margin:6px 0 16px">Masukkan hasil tryout dari mana pun, misalnya tryout lain atau hasil resmi. Ubah passing grade bila ketentuan berubah.</p>
+  <div class="grid g2" style="grid-template-columns:minmax(0,1fr) minmax(0,1fr)">
+  <form class="panel grid" style="gap:12px" data-form="kalk" id="kform"><h3>Hasil Anda</h3>
+    <label class="f">TWK, jumlah benar (maks 30)<input type="number" id="k1" min="0" max="30" value="20"></label>
+    <label class="f">TIU, jumlah benar (maks 35)<input type="number" id="k2" min="0" max="35" value="22"></label>
+    <label class="f">TKP, total skor (maks 225)<input type="number" id="k3" min="0" max="225" value="170"></label>
+    <h3 style="margin-top:6px">Passing grade</h3>
+    <div class="grid g3" style="gap:10px"><label class="f">TWK<input type="number" id="p1" value="${S.pg.TWK}"></label><label class="f">TIU<input type="number" id="p2" value="${S.pg.TIU}"></label><label class="f">TKP<input type="number" id="p3" value="${S.pg.TKP}"></label></div>
+    <button class="btn gold" type="submit">Hitung</button></form>
+  <div class="panel" id="kout"></div></div>`);
+  calc();
+}
+function calc(){
+  const v=id=>Math.max(0,+$('#'+id).value||0);
+  const tw=Math.min(30,v('k1'))*5,ti=Math.min(35,v('k2'))*5,tk=Math.min(225,v('k3'));
+  const pg=[v('p1'),v('p2'),v('p3')];S.pg={TWK:pg[0],TIU:pg[1],TKP:pg[2]};save();
+  const rows=[['TWK',tw,150,pg[0]],['TIU',ti,175,pg[1]],['TKP',tk,225,pg[2]]];
+  const ok=rows.every(r=>r[1]>=r[3]),tot=tw+ti+tk;
+  $('#kout').innerHTML=`<span class="chip ${ok?'good':'bad'}">${ok?'Memenuhi passing grade':'Belum memenuhi passing grade'}</span><div class="big num" style="margin:10px 0 2px">${tot}</div><p class="muted small">dari 550</p><div class="grid" style="gap:12px;margin-top:16px">${rows.map(r=>`<div><div class="row between small"><b>${r[0]}</b><span class="num">${r[1]} / ${r[2]} · PG ${r[3]} ${r[1]>=r[3]?'<span class="chip good">Lulus</span>':`<span class="chip bad">Kurang ${r[3]-r[1]}</span>`}</span></div><div class="bar"><i style="width:${r[1]/r[2]*100}%"></i><b style="left:${r[3]/r[2]*100}%"></b></div></div>`).join('')}</div><p class="muted small" style="margin-top:14px">Tiap subtes harus mencapai passing grade masing-masing. Total yang tinggi tidak menutupi satu subtes yang kurang.</p>`;
+}
+
+/* ============ peringkat ============ */
+const COHORT=[91,88,86,84,82,80,78,76,74,72,70,68,66,64,62,60,58,56,54,52,50,48,45,42];
+function vRank(){
+  const hs=S.hist.filter(h=>h.full);const best=hs.length?Math.max(...hs.map(h=>h.pct)):(S.hist.length?Math.max(...S.hist.map(h=>h.pct)):null);
+  const rows=COHORT.map((p,i)=>({n:'Peserta contoh '+pad(i+1),p,me:false}));
+  if(best!=null)rows.push({n:(S.user?.nama||'Anda'),p:+best.toFixed(1),me:true});
+  rows.sort((a,b)=>b.p-a.p);
+  const rank=best==null?null:rows.findIndex(r=>r.me)+1;
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Peringkat simulasi</h1><p class="muted" style="margin:6px 0 16px;max-width:64ch">Skor Anda dibandingkan dengan sebaran peserta contoh. Peringkat nasional nyata memerlukan server dan belum tersedia di versi ini.</p>
+  ${best==null?'<p class="note">Selesaikan satu tryout untuk masuk ke peringkat.</p>':`<div class="grid g3" style="margin-bottom:16px"><div class="stat"><div class="v num">#${rank}</div><div class="l">Peringkat dari ${rows.length} peserta</div></div><div class="stat"><div class="v num">${best.toFixed(0)}%</div><div class="l">Skor terbaik ${hs.length?'(tryout lengkap)':'(semua tryout)'}</div></div><div class="stat"><div class="v num">${Math.round((rows.length-rank)/(rows.length-1)*100)}%</div><div class="l">Peserta contoh yang Anda lampaui</div></div></div>`}
+  <div class="panel scroll-x" style="padding:8px"><table><thead><tr><th>#</th><th>Peserta</th><th>Skor (% maks)</th><th>Visual</th></tr></thead><tbody>${rows.map((r,i)=>`<tr ${r.me?'style="background:var(--soft);font-weight:700"':''}><td class="num">${i+1}</td><td>${esc(r.n)}${r.me?' <span class="chip gold">Anda</span>':''}</td><td class="num">${r.p}%</td><td style="min-width:140px"><div class="bar"><i style="width:${r.p}%"></i></div></td></tr>`).join('')}</tbody></table></div>`);
+}
+
+/* ============ info kemenkum ============ */
+function vInfo(){
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Info seleksi Kemenkumham</h1>
+  <p class="note" style="margin:14px 0;max-width:70ch">Sejak Oktober 2024 urusan Kemenkumham dibagi ke Kementerian Hukum, Kementerian Hak Asasi Manusia, dan Kementerian Imigrasi dan Pemasyarakatan. Formasi, jadwal, dan syarat berbeda tiap tahun. Selalu cek pengumuman resmi di <a href="https://sscasn.bkn.go.id" rel="noopener"><u>sscasn.bkn.go.id</u></a> dan situs masing-masing kementerian.</p>
+  <section class="sec" style="margin-top:24px"><h2>Tahapan seleksi CPNS</h2><div class="grid g3" style="margin-top:14px">
+    ${[['1','Pengumuman formasi','Instansi mengumumkan kebutuhan jabatan, kualifikasi, dan jadwal.'],['2','Pendaftaran dan seleksi administrasi','Daftar lewat portal SSCASN, unggah dokumen, dan tunggu verifikasi.'],['3','SKD','TWK, TIU, TKP dengan sistem CAT. 110 soal dalam 100 menit.'],['4','SKB','Seleksi kompetensi bidang. Bentuknya bergantung pada jabatan dan instansi.'],['5','Pengumuman akhir','Peringkat gabungan SKD dan SKB menentukan kelulusan sesuai formasi.'],['6','Pemberkasan','Pengusulan Nomor Induk Pegawai setelah dinyatakan lulus.']].map(s=>`<div class="panel"><span class="chip gold">Tahap ${s[0]}</span><h3 style="margin:8px 0 6px;font-size:17px">${s[1]}</h3><p class="muted small">${s[2]}</p></div>`).join('')}</div></section>
+  <section class="sec"><h2>Contoh jabatan yang lazim dibuka</h2><p class="lead">Daftar ini contoh. Formasi nyata berbeda tiap periode.</p><div class="row">${['Analis Hukum','Perancang Peraturan Perundang-undangan','Penyuluh Hukum','Analis Kebijakan','Pemeriksa Keimigrasian','Analis Keimigrasian','Petugas Pemasyarakatan','Pembimbing Kemasyarakatan','Penjaga Tahanan','Pranata Komputer','Arsiparis','Auditor'].map(j=>`<span class="chip" style="font-size:14px;padding:6px 14px">${j}</span>`).join('')}</div></section>
+  <section class="sec"><h2>Passing grade SKD (acuan CPNS 2024)</h2><div class="panel scroll-x" style="padding:8px;max-width:560px;margin-top:12px"><table><thead><tr><th>Subtes</th><th>Skor maks</th><th>Passing grade</th></tr></thead><tbody><tr><td>TWK</td><td class="num">150</td><td class="num">65</td></tr><tr><td>TIU</td><td class="num">175</td><td class="num">80</td></tr><tr><td>TKP</td><td class="num">225</td><td class="num">166</td></tr></tbody></table></div><p class="muted small" style="margin-top:8px">Formasi khusus tertentu dapat memakai nilai ambang berbeda. Ubah angka acuan di <a href="#kalkulator"><u>Kalkulator</u></a> bila ada ketentuan baru.</p></section>
+  <section class="sec"><h2>Tips menghadapi SKD</h2><div class="grid g2" style="margin-top:12px">
+    ${[['Kejar semua passing grade','Total tinggi tidak menolong bila satu subtes di bawah ambang. TIU paling sering menjadi penghambat.'],['Atur waktu','Sasaran kasar: TWK 20 menit, TIU 45 menit, TKP 35 menit. Lewati soal yang menguras waktu, tandai ragu-ragu.'],['Isi semua soal','Tidak ada pengurangan nilai untuk jawaban salah. Soal kosong bernilai 0.'],['Biasakan CAT','Latihan dengan layar dan timer membuat Anda tenang saat hari ujian.'],['Siapkan SKB sejak awal','Pelajari kompetensi jabatan incaran, misalnya peraturan perundang-undangan untuk Analis Hukum.'],['Jaga dokumen','Siapkan berkas administrasi jauh sebelum pendaftaran dibuka.']].map(t=>`<div class="panel"><h3 style="font-size:17px">${t[0]}</h3><p class="muted small" style="margin-top:4px">${t[1]}</p></div>`).join('')}</div></section>`);
+}
+
+/* ============ diskusi ============ */
+function posts(){
+  if(!S.posts){const t=Date.now();S.posts=[
+    {id:'p1',nama:'Peserta contoh',judul:'Cara cepat mengerjakan deret angka?',isi:'Kalau deretnya tidak aritmatika, urutan cek apa saja supaya hemat waktu?',ts:t-864e5*3,contoh:true,reps:[{nama:'Mentor contoh',isi:'Cek selisih antarsuku dulu, lalu rasio, lalu pola selang-seling suku ganjil dan genap. Jika 20 detik belum ketemu, tandai dan lanjut.',ts:t-864e5*3+36e5,contoh:true}]},
+    {id:'p2',nama:'Peserta contoh',judul:'TKP: pilih opsi tengah atau ekstrem?',isi:'Sering bingung membedakan opsi bernilai 4 dan 5.',ts:t-864e5*2,contoh:true,reps:[{nama:'Mentor contoh',isi:'Nilai 5 biasanya memuat solusi aktif dan sesuai aturan. Nilai 4 baik tetapi kurang tuntas, misalnya meneruskan tanpa memantau.',ts:t-864e5*2+72e5,contoh:true}]},
+    {id:'p3',nama:'Peserta contoh',judul:'Hafalan pasal UUD yang sering keluar',isi:'Pasal apa saja yang paling sering muncul di TWK?',ts:t-864e5,contoh:true,reps:[]}];save()}
+  return S.posts;
+}
+function vDisk(){
+  const ps=posts();
+  app(`<h1 style="font-size:clamp(26px,4vw,38px)">Forum diskusi</h1><p class="muted" style="margin:6px 0 16px;max-width:64ch">Diskusi di versi ini tersimpan di peramban Anda saja. Pos bertanda Contoh adalah ilustrasi, bukan dari peserta sungguhan.</p>
+  <form class="panel grid" style="gap:10px;max-width:720px;margin-bottom:20px" data-form="post"><h3>Buat topik baru</h3><label class="f">Judul<input name="judul" required maxlength="100" id="pj"></label><label class="f">Isi pertanyaan<textarea name="isi" rows="3" required maxlength="600"></textarea></label><button class="btn gold" type="submit" style="justify-self:start">Kirim</button></form>
+  <div class="grid" style="max-width:820px">${ps.map(p=>`<article class="post"><div class="row between"><h3 style="font-size:18px">${esc(p.judul)}</h3>${p.contoh?'<span class="chip">Contoh</span>':`<button class="btn ghost sm" data-act="delpost" data-id="${p.id}">Hapus</button>`}</div><p>${esc(p.isi)}</p><p class="muted small">${esc(p.nama)} · ${fmtDate(p.ts)}</p>${p.reps.map(r=>`<div class="reply"><b>${esc(r.nama)}</b>${r.contoh?' <span class="chip">Contoh</span>':''}<p>${esc(r.isi)}</p></div>`).join('')}
+    <div class="row"><input id="rp-${p.id}" placeholder="Tulis balasan" style="flex:1;min-width:180px" maxlength="400"><button class="btn sm" data-act="reply" data-id="${p.id}">Balas</button></div></article>`).join('')}</div>`);
+}
+
+/* ============ events ============ */
+const ACT={
+  theme(){const cur=document.documentElement.getAttribute('data-theme');const dark=cur?cur==='dark':matchMedia('(prefers-color-scheme:dark)').matches;const n=dark?'light':'dark';document.documentElement.setAttribute('data-theme',n);S.theme=n;save()},
+  profile:profileModal,close:closeModal,
+  buy(t){modal(`<h2>Paket ${esc(t.dataset.p)}</h2><p class="muted">Pembayaran dan akun berbayar belum tersedia di versi ini. Semua fitur yang ada sudah dapat dipakai gratis.</p><div class="row"><button class="btn gold" data-act="close">Mengerti</button></div>`)},
+  start(t){closeModal();startPaket(t.dataset.id)},
+  resume(){R=S.run;location.hash='ujian'},
+  dropRun(){S.run=null;R=null;save();vTryout()},
+  pick(t){R.ans[R.i]=+t.dataset.k;S.run=R;save();renderExam()},
+  clear(){delete R.ans[R.i];S.run=R;save();renderExam()},
+  ragu(t){if(t.checked)R.ragu[R.i]=1;else delete R.ragu[R.i];S.run=R;save();renderExam()},
+  prev(){setI(R.i-1)},next(){setI(R.i+1)},goto(t){setI(+t.dataset.i)},
+  finishAsk(){const un=R.qs.length-Object.keys(R.ans).length,rg=Object.keys(R.ragu).length;
+    modal(`<h2>Selesaikan ujian?</h2><p class="muted">${un?`Masih ada <b>${un}</b> soal belum dijawab. `:'Semua soal sudah dijawab. '}${rg?`<b>${rg}</b> soal ditandai ragu-ragu. `:''}Setelah selesai, jawaban tidak dapat diubah.</p><div class="row"><button class="btn gold" data-act="finish">Ya, selesaikan</button><button class="btn ghost" data-act="close">Kembali mengerjakan</button></div>`)},
+  finish,
+  rf(t){RF=t.dataset.k;vHasil()},
+  openres(t){CUR=+t.dataset.id;RF='all';location.hash='hasil'},
+  bk(t){const id=t.dataset.id;const i=S.bk.findIndex(b=>b.id===id);
+    if(i>=0){S.bk.splice(i,1);toast('Dihapus dari simpanan')}else{
+      let q=null;const r=findRes(CUR);if(r?.items)q=r.items.find(x=>x.id===id);if(!q)q=S.wrong.find(x=>x.id===id);
+      if(q){const{ua,rg,...c}=q;S.bk.unshift(c);toast('Soal disimpan')}}
+    save();if(cur==='hasil')vHasil();else vLatihan()},
+  delwrong(t){S.wrong=S.wrong.filter(w=>w.id!==t.dataset.id);save();vLatihan()},
+  clearWrong(){S.wrong=[];save();vLatihan()},
+  tab(t){LS.tab=t.dataset.t;L=null;if(cur==='latihan')vLatihan()},
+  lsub(t){LS.sub=t.dataset.s;LS.tag='Acak';vLatihan()},
+  lstart(){LS.tag=$('#ltag').value;LS.n=+$('#ln').value;const qs=makeLatihan(LS.sub,LS.tag,LS.n);if(!qs.length){toast('Tidak ada soal untuk topik ini');return}L={qs,i:0,ans:{}};renderLatihan()},
+  lreplay(t){const list=(t.dataset.t==='simpan'?S.bk:S.wrong).map(x=>({...x}));L={qs:shuf(list),i:0,ans:{}};LS.sub=L.qs[0].sub;renderLatihan()},
+  lpick(t){const k=+t.dataset.k,q=L.qs[L.i];L.ans[L.i]=k;const s=q.sub==='TKP'?+q.s[k]:(k===q.a?5:0);
+    S.stat[q.sub].p+=s;S.stat[q.sub].m+=5;S.cnt++;addXP(s===5?3:1);
+    if(q.sub==='TKP'?s<=3:s<5)addWrong(q);else if(s===5){const i=S.wrong.findIndex(w=>w.id===q.id);if(LS.tab==='salah'&&i>=0)S.wrong.splice(i,1)}
+    save();renderLatihan()},
+  lnext(){L.i++;renderLatihan()},
+  lbk(){const q=L.qs[L.i];const i=S.bk.findIndex(b=>b.id===q.id);if(i>=0)S.bk.splice(i,1);else S.bk.unshift({...q});save();renderLatihan()},
+  lagain(){let qs=makeLatihan(LS.sub,LS.tag,LS.n);if(!qs.length){LS.tag='Acak';qs=makeLatihan(LS.sub,'Acak',LS.n)}L={qs,i:0,ans:{}};renderLatihan()},
+  lexit(){L=null;vLatihan()},
+  mat(t){MS=t.dataset.id;vMateri()},
+  done(t){const id=t.dataset.id;if(S.done[id])delete S.done[id];else{S.done[id]=1;addXP(15);toast('Bab selesai, +15 XP')}save();vMateri()},
+  mlatih(t){LS.sub=t.dataset.s;LS.tag='Acak';LS.tab='latih';L=null;go('latihan')},
+  fdeck(t){F.deck=t.dataset.d;F.i=0;F.flip=false;F.order=null;vFlash()},
+  fflip(){F.flip=!F.flip;vFlash()},
+  fnext(){const n=fcList().length;F.i=(F.i+1)%n;F.flip=false;vFlash()},
+  fprev(){const n=fcList().length;F.i=(F.i-1+n)%n;F.flip=false;vFlash()},
+  fknow(){const l=fcList();S.fc[l[F.order[F.i]].id]=1;save();ACT.fnext()},
+  fnot(){const l=fcList();delete S.fc[l[F.order[F.i]].id];save();ACT.fnext()},
+  fshuf(){F.order=shuf(fcList().map((_,i)=>i));F.i=0;F.flip=false;vFlash()},
+  reply(t){const id=t.dataset.id,inp=$('#rp-'+id);const v=inp.value.trim();if(!v)return;const p=S.posts.find(x=>x.id===id);p.reps.push({nama:S.user?.nama||'Anda',isi:v,ts:Date.now()});addXP(2);save();vDisk()},
+  delpost(t){S.posts=S.posts.filter(p=>p.id!==t.dataset.id);save();vDisk()}
+};
+document.addEventListener('click',e=>{
+  if(e.target.id==='modal'){closeModal();return}
+  const t=e.target.closest('[data-act]');
+  if(!t||t.tagName==='INPUT')return; /* checkbox ditangani di event change */
+  const f=ACT[t.dataset.act];if(f)f(t,e);
+});
+document.addEventListener('change',e=>{const t=e.target;if(t.dataset?.act==='ragu')ACT.ragu(t);if(t.closest?.('#kform'))calc()});
+document.addEventListener('input',e=>{if(e.target.closest?.('#kform'))calc()});
+document.addEventListener('submit',e=>{
+  e.preventDefault();const f=e.target,k=f.dataset.form;const fd=new FormData(f);
+  if(k==='profile'){S.user=Object.assign(S.user||{},{nama:String(fd.get('nama')).trim(),jab:fd.get('jab'),exam:fd.get('exam')});touchDay();save();closeModal();renderNav();toast('Profil disimpan');if(cur==='dashboard')vDash();else go('dashboard')}
+  if(k==='plan'){const exam=fd.get('exam'),hrs=+fd.get('hrs')||2;S.user=Object.assign(S.user||{nama:'Peserta',jab:'Lainnya'},{exam,hrs});save();$('#planOut').innerHTML=planHtml(exam,hrs);renderNav()}
+  if(k==='kalk')calc();
+  if(k==='post'){S.posts=posts();S.posts.unshift({id:'u'+Date.now(),nama:S.user?.nama||'Anda',judul:String(fd.get('judul')).trim(),isi:String(fd.get('isi')).trim(),ts:Date.now(),reps:[]});addXP(3);save();vDisk();toast('Topik terkirim')}
+});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeModal();
+  if(cur==='ujian'&&R&&!$('#modal').classList.contains('on')&&!/INPUT|TEXTAREA|SELECT/.test(e.target.tagName)){
+    const k=e.key.toLowerCase();
+    if('abcde'.includes(k)&&k.length===1&&'abcde'.indexOf(k)<R.qs[R.i].o.length){ACT.pick({dataset:{k:'abcde'.indexOf(k)}})}
+    else if(e.key==='ArrowRight')setI(R.i+1);else if(e.key==='ArrowLeft')setI(R.i-1);
+  }
+  if(cur==='flashcard'&&(e.key==='Enter'||e.key===' ')&&e.target.classList?.contains('flash')){e.preventDefault();ACT.fflip()}
+});
+window.addEventListener('beforeunload',e=>{if(cur==='ujian'&&R){S.run=R;save()}});
+
+/* ============ init ============ */
+if(S.theme)document.documentElement.setAttribute('data-theme',S.theme);
+if(S.run&&Date.now()>S.run.end){R=S.run;finish()}  /* waktu habis saat peramban ditutup */
+else{renderNav();route()}
+</script>
+</body>
+</html>
